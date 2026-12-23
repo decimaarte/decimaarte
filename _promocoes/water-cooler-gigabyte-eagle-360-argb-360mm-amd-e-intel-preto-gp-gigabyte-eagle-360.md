@@ -1,4 +1,5 @@
 ---
+published: true
 title: Water Cooler Gigabyte Eagle 360, ARGB, 360mm, AMD e Intel, Preto - GP-GIGABYTE EAGLE 360
 categoria: coolers
 preco_original: ''

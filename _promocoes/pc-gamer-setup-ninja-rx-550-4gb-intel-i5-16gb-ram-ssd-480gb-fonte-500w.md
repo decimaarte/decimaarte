@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Setup Ninja RX 550 4GB, Intel I5, 16GB RAM, SSD 480GB, FONTE 500W
 categoria: kits
 preco_original: ''

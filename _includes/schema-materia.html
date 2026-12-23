@@ -1,0 +1,32 @@
+{% comment %}
+  Dados estruturados da matéria pro Google (NewsArticle em Notícias, Article no resto).
+  Substitui o bloco automático do plugin de SEO, que punha o autor como "editora" e uma data de atualização vazia.
+{% endcomment %}
+{%- assign cat = page.categories | first -%}
+{%- assign autor_nome = page.author | default: site.autor.nome -%}
+{%- if page.last_modified_at and page.last_modified_at != '' -%}{%- assign modificada = page.last_modified_at -%}{%- else -%}{%- assign modificada = page.date -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {% if cat == 'noticias' %}"NewsArticle"{% else %}"Article"{% endif %},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.excerpt | strip_html | strip_newlines | strip | truncate: 300 | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ modificada | date_to_xmlschema | jsonify }},
+  {% if page.image %}"image": [{{ page.image | absolute_url | jsonify }}],{% endif %}
+  "inLanguage": "pt-BR",
+  "author": [{
+    "@type": "Person",
+    "name": {{ autor_nome | jsonify }}{% if autor_nome == site.autor.nome %},
+    "url": {{ site.autor.url | absolute_url | jsonify }}{% endif %}
+  }],
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "logo": { "@type": "ImageObject", "url": {{ site.logo | absolute_url | jsonify }} }
+  }
+}
+</script>

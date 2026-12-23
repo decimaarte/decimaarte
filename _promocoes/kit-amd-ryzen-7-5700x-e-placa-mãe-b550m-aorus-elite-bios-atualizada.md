@@ -1,4 +1,5 @@
 ---
+published: true
 title: Kit AMD Ryzen 7 5700X e Placa Mãe B550M Aorus Elite Bios Atualizada
 categoria: kits
 preco_original: ''

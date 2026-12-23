@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo MSI GeForce RTX 5060 Shadow 2X OC, 8GB, GDDR7, 128-bit, 912-V537-038
 categoria: placas-de-video
 preco_original: ''

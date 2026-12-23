@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo NVIDIA GeForce INNO3D RTX5070 12GB TWIN X2 GDDR7 N50702-12D7-195064N
 categoria: placas-de-video
 preco_original: ''

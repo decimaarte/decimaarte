@@ -1,4 +1,5 @@
 ---
+published: true
 title: Alexa Echo Dot 5ª Geração com Assistente Virtual e Controle de Dispositivos Inteligentes
 categoria: caixas-de-som
 preco_original: ''

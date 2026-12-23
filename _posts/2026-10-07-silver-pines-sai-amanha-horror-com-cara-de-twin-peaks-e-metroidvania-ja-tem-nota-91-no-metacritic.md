@@ -1,7 +1,7 @@
 ---
+published: true
 title: 'Silver Pines sai amanhã: horror com cara de Twin Peaks e Metroidvania já tem nota 91 no Metacritic'
 date: 2026-10-07T13:41:00-03:00
-last_modified_at: ''
 categories: noticias
 tags:
   - lancamentos

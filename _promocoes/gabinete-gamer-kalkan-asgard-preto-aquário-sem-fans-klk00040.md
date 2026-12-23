@@ -1,4 +1,5 @@
 ---
+published: true
 title: Gabinete Gamer Kalkan Asgard Preto Aquário sem fans KLK00040
 categoria: gabinetes
 preco_original: ''

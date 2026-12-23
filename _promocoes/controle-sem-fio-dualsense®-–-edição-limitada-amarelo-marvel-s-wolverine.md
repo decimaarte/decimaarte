@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle sem fio DualSense® – Edição Limitada Amarelo Marvel's Wolverine
 categoria: controles
 preco_original: ''

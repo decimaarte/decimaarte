@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Video GeForce NVIDIA PALIT RTX3050 6GB STORMX GDDR6 NE63050018JE1072F
 categoria: placas-de-video
 preco_original: ''

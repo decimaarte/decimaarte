@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa-Mãe ASRock A620AM-HVS, Ryzen AM5 A620A, Micro ATX, DDR5 - 90-MXBSR0-A0UAYZ
 categoria: placas-mae
 preco_original: ''

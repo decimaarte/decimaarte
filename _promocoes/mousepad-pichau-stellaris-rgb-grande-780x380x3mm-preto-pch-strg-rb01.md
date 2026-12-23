@@ -1,4 +1,5 @@
 ---
+published: true
 title: Mousepad Pichau Stellaris, RGB, Grande, 780x380x3mm, Preto, PCH-STRG-RB01
 categoria: mousepads
 preco_original: ''

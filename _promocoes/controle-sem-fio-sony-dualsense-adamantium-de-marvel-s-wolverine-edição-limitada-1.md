@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sem Fio Sony DualSense, Adamantium de Marvel's Wolverine Edição Limitada
 categoria: controles
 preco_original: ''

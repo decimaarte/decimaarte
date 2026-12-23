@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe Gigabyte B550M Aorus Elite, DDR4, AMD AM4, mATX, Chipset B550, 9MB55MAEL-00-G13
 categoria: placas-mae
 preco_original: ''

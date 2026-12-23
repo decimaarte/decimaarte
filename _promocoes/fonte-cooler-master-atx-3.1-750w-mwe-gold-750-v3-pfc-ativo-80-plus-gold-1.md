@@ -1,4 +1,5 @@
 ---
+published: true
 title: Fonte Cooler Master ATX 3.1 750W MWE Gold 750 V3 PFC Ativo 80 Plus Gold
 categoria: fontes
 preco_original: ''

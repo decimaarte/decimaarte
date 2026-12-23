@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Completo Trigger I, AMD Ryzen 5 5600GT 16GB RAM SSD 480GB Monitor 21" 75Hz, Periféricos
 categoria: kits
 preco_original: ''

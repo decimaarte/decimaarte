@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe MAXSUN MS-B550M Gaming WIFI, Chipset B550, AMD AM4, mATX, DDR4
 categoria: placas-mae
 preco_original: ''

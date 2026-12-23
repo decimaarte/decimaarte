@@ -1,4 +1,5 @@
 ---
+published: true
 title: Fonte ATX Gamemax 600W GS600 com Cabo PFC Ativo 80 Plus White Preto
 categoria: fontes
 preco_original: ''

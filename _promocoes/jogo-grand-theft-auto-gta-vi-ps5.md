@@ -1,4 +1,5 @@
 ---
+published: true
 title: Jogo Grand Theft Auto GTA VI, PS5
 categoria: jogos-keys
 preco_original: ''

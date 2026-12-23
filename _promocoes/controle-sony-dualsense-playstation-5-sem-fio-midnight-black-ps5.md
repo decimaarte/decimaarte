@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sony Dualsense Playstation 5, Sem Fio, Midnight Black - Ps5
 categoria: controles
 preco_original: ''

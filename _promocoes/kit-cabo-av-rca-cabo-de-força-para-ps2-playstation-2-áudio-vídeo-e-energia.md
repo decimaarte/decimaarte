@@ -1,4 +1,5 @@
 ---
+published: true
 title: Kit Cabo AV RCA + Cabo de Força para PS2 Playstation 2 Áudio Vídeo e Energia
 categoria: acessorios-console
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Notebook Gamer Acer Nitro V15 ANV15-52-57MC, Intel Core i5-13420H, 8GB RAM, SSD 512GB, 15.6" FHD, RTX 4050, Linux, Preto - NH.U1TAL.004
 categoria: notebooks
 preco_original: ''

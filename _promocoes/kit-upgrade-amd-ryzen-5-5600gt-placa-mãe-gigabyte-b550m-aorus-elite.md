@@ -1,4 +1,5 @@
 ---
+published: true
 title: Kit Upgrade AMD Ryzen 5 5600GT Placa Mãe Gigabyte B550M Aorus Elite
 categoria: kits
 preco_original: ''

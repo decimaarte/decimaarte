@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Ps2 Joystick Sem Fio Analógico Plug And Play
 categoria: controles
 preco_original: ''

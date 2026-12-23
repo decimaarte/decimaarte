@@ -1,4 +1,5 @@
 ---
+published: true
 title: 8BitDo Ultimate 2 Wireless Gaming Controller
 categoria: controles
 preco_original: R$337,46

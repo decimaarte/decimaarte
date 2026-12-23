@@ -1,4 +1,5 @@
 ---
+published: true
 title: Gabinete Gamer Pichau Pouter 3 Lateral De Vidro Preto, PG-P03-BK
 categoria: gabinetes
 preco_original: ''

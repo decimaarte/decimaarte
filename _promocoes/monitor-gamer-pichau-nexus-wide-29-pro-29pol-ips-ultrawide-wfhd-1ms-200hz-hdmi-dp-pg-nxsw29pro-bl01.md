@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Pichau Nexus Wide 29 Pro, 29Pol, IPS, Ultrawide, WFHD, 1ms, 200Hz, HDMI/DP, PG-NXSW29PRO-BL01
 categoria: monitores
 preco_original: ''

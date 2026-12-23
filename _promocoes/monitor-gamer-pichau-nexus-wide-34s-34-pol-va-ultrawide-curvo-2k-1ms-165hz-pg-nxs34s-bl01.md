@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Pichau Nexus Wide 34S, 34 Pol, VA, Ultrawide, Curvo, 2K, 1ms, 165Hz, PG-NXS34S-BL01
 categoria: monitores
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Forge, AMD Ryzen 5 3400G, 8GB DDR4, SSD 240GB, 400W 80 Plus
 categoria: kits
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer COMPLETO RX 550 4GB, Intel i5, 16GB RAM, SSD 240GB + Monitor 19" + Kit Periféricos
 categoria: kits
 preco_original: ''

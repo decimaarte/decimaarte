@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sem Fio DualSense PS5, Edição Limitada Ghost of Yôtei, Preto
 categoria: controles
 preco_original: ''

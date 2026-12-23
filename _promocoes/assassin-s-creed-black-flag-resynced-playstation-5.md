@@ -1,4 +1,5 @@
 ---
+published: true
 title: Assassin's Creed Black Flag Resynced - Playstation 5
 categoria: jogos-keys
 preco_original: ''

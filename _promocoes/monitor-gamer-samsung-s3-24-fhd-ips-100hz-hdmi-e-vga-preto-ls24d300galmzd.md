@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Samsung S3 24" FHD, IPS, 100Hz, HDMI e VGA, Preto - LS24D300GALMZD
 categoria: monitores
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer ASUS ROG Strix 27", QHD, 220Hz, 0.3ms, Fast IPS, VRR, G-Sync, FreeSync, HDR 400, Altura Ajustável - XG27ACSR
 categoria: monitores
 preco_original: ''

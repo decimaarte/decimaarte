@@ -1,4 +1,5 @@
 ---
+published: true
 title: Smartphone REDMAGIC 11 Pro 5G 12/16/24GB + 256/512GB/1TB Snapdragon 8 Elite Gen 5, tela AMOLED de 6,85", 144 Hz, 7500mAh
 categoria: celulares
 preco_original: ''

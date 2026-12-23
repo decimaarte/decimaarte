@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe Asus Prime B550M-A, Chipset B550, AMD AM4, mATX, DDR4, 90MB14I0-M0EAY0
 categoria: placas-mae
 preco_original: ''

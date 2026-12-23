@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer AOC AGON G50 27" 144Hz 0,5ms IPS HDR10 G-SYNC 27G50F
 categoria: monitores
 preco_original: ''

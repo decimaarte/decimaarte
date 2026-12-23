@@ -1,4 +1,5 @@
 ---
+published: true
 title: Cartão De Memoria Para PS2 8mb 16mb 32mb Armazenamento De Qualquer Jogo
 categoria: acessorios-console
 preco_original: ''

@@ -6,3 +6,5 @@ footer_descricao: Notícias, curiosidades de desenvolvimento do mundo dos games 
 footer_newsletter_texto: As notícias mais quentes, direto no seu e-mail. Você pode cancelar a inscrição da newsletter a qualquer momento.
 promo_card_titulo: Confira as promoções da semana
 promo_card_texto: Achados selecionados pra você economizar essa semana!
+promocoes_validade_dias: 7
+promocoes_esconder_vencidas: false

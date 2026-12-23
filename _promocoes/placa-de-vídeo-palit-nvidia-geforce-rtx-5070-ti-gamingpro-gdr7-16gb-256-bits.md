@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo Palit NVIDIA GeForce RTX 5070 Ti Gamingpro GDR7, 16GB, 256 bits
 categoria: placas-de-video
 preco_original: ''

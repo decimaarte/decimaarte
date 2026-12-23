@@ -1,4 +1,5 @@
 ---
+published: true
 title: Redmagic Vc Cooler 6 Pro Ventilador Externo Cor Prata
 categoria: coolers
 marcas:

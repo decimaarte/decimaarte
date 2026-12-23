@@ -7,7 +7,10 @@ Site estático em Jekyll, hospedado no GitHub Pages, domínio próprio: **decima
 - ✅ Site no ar em decimaarte.com.br (GitHub Pages + domínio via Registro.br)
 - ✅ Painel de edição visual ativo em `/admin` (Sveltia CMS)
 - ✅ Newsletter configurada (Beehiiv), com botão no header e CTA ao fim de cada matéria
-- 🔧 Sistema de comentários via Supabase — em implementação
+- ✅ Comentários via Supabase (login Google). O texto dos comentários é mostrado só como texto, nunca como HTML.
+- ✅ Rascunhos: campo "Publicar no site?" nas matérias e promoções. Desligado = `published: false`, fica só no painel.
+- ✅ Ofertas com validade: o card mostra "Preço visto em"; o prazo fica em Textos do site > Frases e avisos.
+- ✅ Página do autor em `/autor/deivisson-freitas/` e dados de notícia (NewsArticle) em `_includes/schema-materia.html`.
 
 ## Estrutura do projeto
 
@@ -18,6 +21,10 @@ Site estático em Jekyll, hospedado no GitHub Pages, domínio próprio: **decima
 - `_includes/` — componentes reutilizáveis (header, footer)
 - `assets/css/style.css` — estilo do site (cores no topo, em `:root` = tema light e `[data-theme="dark"]` = tema dark)
 - `admin/config.yml` — configuração do painel de edição (Sveltia CMS)
+
+## Robôs (GitHub Actions)
+
+O GitHub desliga sozinho os robôs agendados de repositório público depois de 60 dias sem nenhuma mudança. Se isso acontecer: aba **Actions** → abre o robô → **Enable workflow**.
 
 ## Onde mexer no dia a dia
 

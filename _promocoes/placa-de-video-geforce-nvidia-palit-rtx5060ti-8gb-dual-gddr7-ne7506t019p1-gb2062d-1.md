@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Video GeForce NVIDIA PALIT RTX5060TI 8GB DUAL GDDR7 NE7506T019P1-GB2062D
 categoria: placas-de-video
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Smartphone REDMAGIC 11 Air 5G 12/16+256/512GB Snapdragon 8 Elite, tela OLED de 6,8", 144 Hz, 7000 mAh, NFC, Preto/Branco
 categoria: celulares
 preco_original: ''

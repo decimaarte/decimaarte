@@ -1,4 +1,5 @@
 ---
+published: true
 title: REDMAGIC Cryo Cooler 8 Pro Refrigerador Gamer Magnético para Celular com Iluminação RGB
 categoria: coolers
 marcas:

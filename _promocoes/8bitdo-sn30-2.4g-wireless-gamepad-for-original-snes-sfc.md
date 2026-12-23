@@ -1,4 +1,5 @@
 ---
+published: true
 title: 8BitDo SN30 2.4G Wireless Gamepad for Original SNES/SFC
 categoria: controles
 preco_original: ''

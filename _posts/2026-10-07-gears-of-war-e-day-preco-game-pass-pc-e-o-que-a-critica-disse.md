@@ -1,7 +1,7 @@
 ---
+published: true
 title: 'Gears of War: E-Day: preço, Game Pass, PC e o que a crítica disse'
 date: 2026-10-07T00:24:00-03:00
-last_modified_at: ''
 categories: noticias
 tags:
   - lancamentos

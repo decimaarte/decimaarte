@@ -1,4 +1,5 @@
 ---
+published: true
 title: Caixa de Som Bluetooth JBL Boombox 4, com Auracast, IP68 Bivolt Preta
 categoria: caixas-de-som
 preco_original: ''

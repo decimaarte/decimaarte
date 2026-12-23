@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Pichau Cepheus V5S, 32 Pol, VA, QHD, 1ms, 165Hz, HDMI/DP, PG-CFV5S-BL01
 categoria: monitores
 preco_original: ''

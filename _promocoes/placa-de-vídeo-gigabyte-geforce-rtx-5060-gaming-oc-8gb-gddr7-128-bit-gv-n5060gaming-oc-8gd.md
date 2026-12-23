@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo Gigabyte GeForce RTX 5060 GAMING OC, 8GB, GDDR7, 128-bit, GV-N5060GAMING OC-8GD
 categoria: placas-de-video
 preco_original: ''

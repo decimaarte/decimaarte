@@ -1,4 +1,5 @@
 ---
+published: true
 title: Processador AMD Ryzen 5 5500 3.6GHz 4.2GHz Max Turbo
 categoria: processadores
 preco_original: ''

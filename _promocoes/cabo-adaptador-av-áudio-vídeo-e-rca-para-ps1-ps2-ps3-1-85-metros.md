@@ -1,4 +1,5 @@
 ---
+published: true
 title: Cabo Adaptador Av Áudio/Vídeo E Rca Para Ps1-ps2-ps3 1,85 Metros
 categoria: acessorios-console
 preco_original: ''

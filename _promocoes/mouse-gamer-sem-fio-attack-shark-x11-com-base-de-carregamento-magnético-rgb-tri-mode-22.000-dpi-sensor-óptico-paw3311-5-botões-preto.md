@@ -1,4 +1,5 @@
 ---
+published: true
 title: Mouse Gamer sem Fio Attack Shark X11 com Base de Carregamento Magnético RGB, Tri-Mode, 22.000 DPI, Sensor Óptico PAW3311, 5 Botões - Preto
 categoria: mouses
 preco_original: ''

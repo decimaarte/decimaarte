@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo ZOTAC GeForce RTX 3050 Twin Edge OC, 6GB, GDDR6, 96-bit, ZTA30510H10L
 categoria: placas-de-video
 preco_original: ''

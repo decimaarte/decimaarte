@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo NVIDIA GeForce MSI RTX5070TI 16GB GDDR7 256ITS SHADOW 3X OC
 categoria: placas-de-video
 preco_original: ''

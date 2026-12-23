@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Forge, AMD RYZEN 5 3400G, Radeon Vega 11, 8GB DDR4, SSD 240GB, Completo com Monitor 21 e Periféricos
 categoria: kits
 preco_original: ''

@@ -1,7 +1,7 @@
 ---
+published: true
 title: Morre Diogo Moraes, fundador da Betagames e criador de 171, o "GTA brasileiro"
 date: 2026-10-07T05:28:00-03:00
-last_modified_at: ''
 categories: noticias
 tags:
   - indie

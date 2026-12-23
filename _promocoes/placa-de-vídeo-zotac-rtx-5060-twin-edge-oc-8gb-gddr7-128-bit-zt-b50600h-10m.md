@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo Zotac RTX 5060 Twin Edge OC, 8GB, GDDR7, 128-bit, ZT-B50600H-10M
 categoria: placas-de-video
 preco_original: ''

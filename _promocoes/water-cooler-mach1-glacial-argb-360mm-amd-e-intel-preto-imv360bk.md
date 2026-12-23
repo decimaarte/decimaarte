@@ -1,4 +1,5 @@
 ---
+published: true
 title: Water Cooler MACH1 GLACIAL, ARGB, 360mm, AMD e Intel, Preto - IMV360BK
 categoria: coolers
 preco_original: ''

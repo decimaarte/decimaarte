@@ -1,4 +1,5 @@
 ---
+published: true
 title: Processador AMD Ryzen 5 5500, 3.6GHz, Cache 16MB, Hexa Core, 12 Threads, AM4 - 100-100000457BOX
 categoria: processadores
 preco_original: ''

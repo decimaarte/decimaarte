@@ -1,4 +1,5 @@
 ---
+published: true
 title: Adaptador Conversor PS2 Para HDMI Áudio e Vídeo Sincronizados Imagem HD Plug and Play Para TV Monitor Projetor LE-4145
 categoria: acessorios-console
 preco_original: ''

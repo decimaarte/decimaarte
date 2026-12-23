@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo NVIDIA GeForce MSI RTX5060 8GB GDDR7 128BITS SHADOW 2X OC
 categoria: placas-de-video
 preco_original: ''

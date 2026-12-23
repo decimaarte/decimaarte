@@ -1,4 +1,5 @@
 ---
+published: true
 title: Pc Gamer COMPLETO Intel I5, 16GB RAM, SSD 240GB, Vídeo 1GB
 categoria: kits
 preco_original: ''

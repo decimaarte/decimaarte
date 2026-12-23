@@ -1,7 +1,7 @@
 ---
+published: true
 title: 'Brasil Game Show 2026: datas, ingressos e o que dá pra jogar'
 date: 2026-10-07T04:13:00-03:00
-last_modified_at: ''
 categories: noticias
 tags: []
 image: /assets/img/uploads/photo_2026-10-07_04-15-46.jpg

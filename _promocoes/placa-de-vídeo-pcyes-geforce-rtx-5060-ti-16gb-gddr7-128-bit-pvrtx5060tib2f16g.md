@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa de Vídeo PCYES GeForce RTX 5060 Ti, 16GB, GDDR7, 128-bit, PVRTX5060TIB2F16G
 categoria: placas-de-video
 preco_original: ''

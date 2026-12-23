@@ -60,6 +60,10 @@ title: Promoções
   .pf-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-dark); color: var(--text-main); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .pf-chip:hover { border-color: var(--pink-accent); }
   .pf-clear { background: transparent; border: 0; padding: 4px 6px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--pink-accent); cursor: pointer; text-decoration: underline; }
+  /* ---- Validade do preço ---- */
+  .promo-seen { margin-top: 4px; font-size: 11.5px; line-height: 1.35; color: var(--text-muted); }
+  .promo-card.promo-old .promo-seen { color: var(--pink-accent); font-weight: 700; }
+  .promo-card.promo-old .promo-card-img { filter: grayscale(.35); opacity: .85; }
   .promo-empty { display: none; text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 15px; }
   .promo-empty .pf-clear { display: block; margin: 10px auto 0; font-size: 14px; }
 
@@ -208,7 +212,7 @@ title: Promoções
       {% elsif p.link contains 'aliexpress.com' or p.link contains 's.click.aliexpress' %}{% assign loja = 'AliExpress' %}
       {% elsif p.link contains 'nuuvem.com' %}{% assign loja = 'Nuuvem' %}
       {% endif %}
-      <div class="promo-card" data-cat="{{ p.categoria }}" data-loja="{{ loja | escape }}" data-marcas="{% if p.marcas %}{{ p.marcas | join: '|' | escape }}{% endif %}" data-name="{{ p.title | downcase | escape }}">
+      <div class="promo-card" data-date="{{ p.date | date: '%s' }}" data-cat="{{ p.categoria }}" data-loja="{{ loja | escape }}" data-marcas="{% if p.marcas %}{{ p.marcas | join: '|' | escape }}{% endif %}" data-name="{{ p.title | downcase | escape }}">
         {% if p.image %}
         <div class="promo-img-wrap">
           <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" class="promo-card-img"{% if forloop.index > 8 %} loading="lazy"{% endif %} decoding="async">
@@ -221,6 +225,7 @@ title: Promoções
           {% if p.preco_promo and p.preco_promo != '' %}<span class="promo-price-now">{{ p.preco_promo }}</span>{% endif %}
           {% if p.preco_original and p.preco_original != '' %}<s class="promo-price-old">{{ p.preco_original }}</s>{% endif %}
         </div>
+        {% if p.date %}<div class="promo-seen">Preço visto em {{ p.date | date: '%d/%m/%Y' }}</div>{% endif %}
         {% if p.cupom and p.cupom != '' %}<button type="button" class="promo-coupon-btn" data-coupon="{{ p.cupom | escape }}" data-goatcounter-click="cupom-{{ p.title | slugify }}" aria-label="Copiar cupom {{ p.cupom | escape }}"><span>Cupom:</span> <strong>{{ p.cupom }}</strong> <span class="promo-coupon-hint">copiar</span></button>{% endif %}
         <a href="{{ p.link }}" target="_blank" rel="noopener sponsored" data-goatcounter-click="produto-{{ p.title | slugify }}" class="promo-cta">Ver oferta</a>
       </div>
@@ -237,6 +242,22 @@ title: Promoções
 
 </div>
 
+<script>
+/* Validade das ofertas: o prazo e a opção de esconder ficam em "Textos do site > Frases e avisos" no painel. */
+(function () {
+  var DIAS = Number({{ site.data.textos.promocoes_validade_dias | default: 7 | jsonify }}) || 7;
+  var ESCONDER = {{ site.data.textos.promocoes_esconder_vencidas | default: false | jsonify }} === true;
+  var limite = Date.now() - DIAS * 24 * 60 * 60 * 1000;
+  Array.prototype.slice.call(document.querySelectorAll('#promo-grid .promo-card')).forEach(function (card) {
+    var t = Number(card.dataset.date) * 1000;
+    if (!t || t >= limite) return;
+    if (ESCONDER) { card.parentNode.removeChild(card); return; }
+    card.classList.add('promo-old');
+    var seen = card.querySelector('.promo-seen');
+    if (seen) seen.textContent = seen.textContent.replace('Preço visto em', 'Preço de') + ': pode ter mudado, confira na loja';
+  });
+})();
+</script>
 <script>
 (function () {
   var grid = document.getElementById('promo-grid');

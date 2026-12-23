@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Completo MCL, AMD RYZEN 5 3400G, RX Vega 11, 16GB DDR4, SSD 480GB, Combo de Periféricos + Monitor
 categoria: kits
 preco_original: ''

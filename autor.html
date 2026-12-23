@@ -1,0 +1,33 @@
+---
+title: Deivisson Freitas
+layout: page
+permalink: /autor/deivisson-freitas/
+description: "Deivisson Freitas escreve as notícias e as curiosidades de desenvolvimento do Décima Arte e cria o canal Décima Arte no YouTube."
+---
+
+<p>Deivisson Freitas é o criador do Décima Arte: o canal no YouTube e este site. Aqui ele escreve as notícias do mundo dos games e as curiosidades sobre como os jogos são feitos.</p>
+
+<p>Toda matéria traz as fontes no fim, com link pra quem quiser conferir. Achou um erro? Escreve pra <a href="mailto:{{ site.email }}">{{ site.email }}</a> que a gente corrige e avisa na matéria.</p>
+
+<p><a href="{{ site.youtube_url }}" target="_blank" rel="noopener">Canal Décima Arte no YouTube →</a></p>
+
+<h2>Matérias</h2>
+<ul>
+{% for post in site.posts %}{% if post.author == nil or post.author == site.autor.nome %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span style="color:var(--text-muted);font-size:13px;">· {{ post.date | date: "%d/%m/%Y" }}</span></li>
+{% endif %}{% endfor %}
+</ul>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.autor.nome | jsonify }},
+    "url": {{ site.autor.url | absolute_url | jsonify }},
+    "sameAs": [{{ site.youtube_url | split: "?" | first | jsonify }}],
+    "worksFor": { "@type": "Organization", "name": {{ site.title | jsonify }}, "url": {{ site.url | jsonify }} }
+  }
+}
+</script>

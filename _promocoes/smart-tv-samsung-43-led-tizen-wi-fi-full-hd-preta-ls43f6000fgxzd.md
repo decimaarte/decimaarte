@@ -1,4 +1,5 @@
 ---
+published: true
 title: Smart Tv Samsung 43" , LED, TIZEN, Wi-fi, FULL HD, Preta - LS43F6000FGXZD
 categoria: tvs
 preco_original: ''

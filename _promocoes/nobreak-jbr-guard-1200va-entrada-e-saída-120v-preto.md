@@ -1,4 +1,5 @@
 ---
+published: true
 title: Nobreak JBR Guard 1200VA entrada e saída 120v Preto
 categoria: cabos-acessorios
 preco_original: ''

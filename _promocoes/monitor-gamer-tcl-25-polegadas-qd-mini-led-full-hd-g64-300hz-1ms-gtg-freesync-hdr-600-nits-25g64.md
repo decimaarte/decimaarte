@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer TCL 25 Polegadas QD-Mini LED Full HD G64 300Hz 1ms (GtG) Freesync HDR 600 nits 25G64
 categoria: monitores
 preco_original: ''

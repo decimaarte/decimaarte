@@ -1,4 +1,5 @@
 ---
+published: true
 title: Volante Racer Xbox 360 Ps3 Ps2 Pc Pedal Cambio Vibração
 categoria: controles
 preco_original: ''

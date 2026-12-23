@@ -1,4 +1,5 @@
 ---
+published: true
 title: 007 First Light - Specialist Edition (Exclusivo Amazon) - PlayStation 5
 categoria: jogos-keys
 preco_original: ''

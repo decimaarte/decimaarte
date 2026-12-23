@@ -1,4 +1,5 @@
 ---
+published: true
 title: Notebook Gamer Acer Nitro V15 com Intel Core i5-13420H, 8GB RAM e RTX 4050 de 6GB, SSD 512GB e Tela de 15.6" Full HD 165Hz
 categoria: notebooks
 preco_original: ''

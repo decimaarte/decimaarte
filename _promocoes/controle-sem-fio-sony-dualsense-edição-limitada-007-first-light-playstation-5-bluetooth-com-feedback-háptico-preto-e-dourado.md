@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sem Fio Sony DualSense, Edição Limitada 007 First Light, PlayStation 5, Bluetooth, com Feedback Háptico, Preto e Dourado
 categoria: controles
 preco_original: ''

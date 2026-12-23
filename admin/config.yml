@@ -16,6 +16,10 @@ slug:
   clean_accents: true
   sanitize_replacement: "-"
 
+# Não grava campo opcional vazio no arquivo (ex.: "Atualizado em" em branco não vira last_modified_at: '').
+output:
+  omit_empty_optional_fields: true
+
 collections:
   - name: "posts"
     label: "Matérias"
@@ -24,6 +28,7 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
+      - { label: "Publicar no site?", name: "published", widget: "boolean", required: true, default: true, hint: "Ligado = aparece no site. Desligado = rascunho: fica salvo aqui no painel, mas ninguém vê no site. Os rascunhos que o Claude prepara chegam desligados: leia, ajuste e ligue pra publicar." }
       - { label: "Título", name: "title", widget: "string" }
       - { label: "Data (horário de Brasília)", name: "date", widget: "datetime", input_timezone: "America/Sao_Paulo", hint: "Data e hora de Brasília. Se for no futuro, a matéria fica agendada e entra no ar sozinha (até ~15 min depois da hora)." }
       - { label: "Atualizado em (opcional)", name: "last_modified_at", widget: "datetime", required: false, input_timezone: "America/Sao_Paulo", hint: "Só preencha se mudar a matéria de forma importante (nova informação, correção). Aparece 'Atualizado em ...' embaixo do título. Não mexa na Data original." }
@@ -71,6 +76,7 @@ collections:
       - label: "Categoria"
         field: categoria
     fields:
+      - { label: "Publicar no site?", name: "published", widget: "boolean", required: true, default: true, hint: "Ligado = aparece na página Promoções. Desligado = rascunho, só aqui no painel. As ofertas que o Claude prepara chegam desligadas: confira o preço, troque o link pelo seu link de afiliado se precisar e ligue pra publicar." }
       - { label: "Nome do produto", name: "title", widget: "string" }
       - label: "Categoria"
         name: "categoria"
@@ -216,7 +222,7 @@ collections:
           - { label: "AliExpress", value: "AliExpress" }
           - { label: "Nuuvem", value: "Nuuvem" }
       - { label: "Imagem do produto", name: "image", widget: "image", required: false }
-      - { label: "Data", name: "date", widget: "datetime" }
+      - { label: "Data (dia em que o preço foi conferido)", name: "date", widget: "datetime", hint: "Aparece no card como 'Preço visto em ...'. Quando atualizar o preço, atualize esta data também. Oferta mais velha que o prazo de validade (em Textos do site) ganha o aviso 'pode ter mudado'." }
       - { label: "Destaque (Em Alta)", name: "destaque", widget: "boolean", required: false, default: false, hint: "Marque manualmente quando o produto estiver vendendo bem de verdade (não só recebido clique)" }
       - { label: "Prioridade no destaque", name: "prioridade_destaque", widget: "number", required: false, hint: "Só importa se 'Destaque' estiver marcado. Números menores aparecem primeiro (1 = topo de tudo). Deixe em branco se não quiser controlar a ordem entre os destaques." }
 
@@ -235,6 +241,8 @@ collections:
           - { label: "Texto da newsletter (rodapé)", name: "footer_newsletter_texto", widget: "text" }
           - { label: "Título do card de promoções (home)", name: "promo_card_titulo", widget: "string" }
           - { label: "Texto do card de promoções (home)", name: "promo_card_texto", widget: "text" }
+          - { label: "Validade das ofertas (dias)", name: "promocoes_validade_dias", widget: "number", value_type: "int", min: 1, required: false, hint: "Depois de quantos dias o preço de uma oferta é considerado velho. Padrão: 7." }
+          - { label: "Esconder ofertas vencidas?", name: "promocoes_esconder_vencidas", widget: "boolean", required: false, default: false, hint: "Desligado = oferta velha continua na página com o aviso 'preço de dd/mm, pode ter mudado'. Ligado = oferta velha some da página (o arquivo continua aqui no painel)." }
 
   - name: "paginas"
     label: "Páginas fixas"

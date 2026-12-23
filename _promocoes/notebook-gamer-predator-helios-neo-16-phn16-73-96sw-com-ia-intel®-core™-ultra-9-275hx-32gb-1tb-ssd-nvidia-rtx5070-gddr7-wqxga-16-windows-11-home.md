@@ -1,4 +1,5 @@
 ---
+published: true
 title: Notebook Gamer Predator Helios Neo 16 PHN16-73-96SW Com IA Intel® Core™ Ultra 9 275HX 32GB 1TB SSD Nvidia RTX5070 GDDR7 WQXGA 16 Windows 11 Home
 categoria: notebooks
 preco_original: ''

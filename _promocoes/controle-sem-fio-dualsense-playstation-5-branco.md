@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sem Fio DualSense PlayStation 5 Branco
 categoria: controles
 preco_original: ''

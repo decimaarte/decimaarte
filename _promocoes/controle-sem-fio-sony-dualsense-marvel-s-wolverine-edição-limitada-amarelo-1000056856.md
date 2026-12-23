@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Sem Fio Sony DualSense, Marvel's Wolverine Edição Limitada, Amarelo
 categoria: controles
 preco_original: ''

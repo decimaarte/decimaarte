@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe Asus TUF Gaming A520M-PLUS II, Chipset A520, AMD AM4, mATX, DDR4, 90MB17G0-M0EAY0
 categoria: placas-mae
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Pc Gamer I7 3.4ghz 16gb Ssd 480gb Placa Video 4gb Monitor 19
 categoria: kits
 marcas:

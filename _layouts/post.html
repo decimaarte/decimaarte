@@ -43,7 +43,7 @@ layout: default
   <div class="post-header">
     <span class="tag-pill">{{ page.categories | first }}</span>
     <h1>{{ page.title }}</h1>
-    <div class="post-meta">{% assign meses = "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro" | split: "," %}{% assign mes_index = page.date | date: "%-m" | minus: 1 %}Por {{ page.author | default: "Deivisson Freitas" }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d" }} de {{ meses[mes_index] }} de {{ page.date | date: "%Y" }} às {{ page.date | date: "%H:%M" }}</time>{% if page.last_modified_at and page.last_modified_at != '' %}{% assign mes_mod = page.last_modified_at | date: "%-m" | minus: 1 %}<br>Atualizado em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d" }} de {{ meses[mes_mod] }} de {{ page.last_modified_at | date: "%Y" }} às {{ page.last_modified_at | date: "%H:%M" }}</time>{% endif %}</div>
+    <div class="post-meta">{% assign meses = "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro" | split: "," %}{% assign mes_index = page.date | date: "%-m" | minus: 1 %}{% assign autor_nome = page.author | default: site.autor.nome %}Por {% if autor_nome == site.autor.nome %}<a href="{{ site.autor.url | relative_url }}" rel="author" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;">{{ autor_nome }}</a>{% else %}{{ autor_nome }}{% endif %} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d" }} de {{ meses[mes_index] }} de {{ page.date | date: "%Y" }} às {{ page.date | date: "%H:%M" }}</time>{% if page.last_modified_at and page.last_modified_at != '' %}{% assign mes_mod = page.last_modified_at | date: "%-m" | minus: 1 %}<br>Atualizado em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d" }} de {{ meses[mes_mod] }} de {{ page.last_modified_at | date: "%Y" }} às {{ page.last_modified_at | date: "%H:%M" }}</time>{% endif %}</div>
     {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title }}" style="border-radius:10px; margin-bottom:{% if page.image_credit and page.image_credit != '' %}6{% else %}10{% endif %}px;">{% if page.image_credit and page.image_credit != '' %}<p class="image-credit" style="margin:0 0 14px; font-size:12.5px; line-height:1.4; color:var(--text-muted);">Imagem: {{ page.image_credit | escape }}</p>{% endif %}{% endif %}
   </div>
   <div class="post-body">
@@ -85,7 +85,7 @@ layout: default
   const SUPABASE_URL = "https://lvkbrtyqjzvjimcfahej.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2a2JydHlxanp2amltY2ZhaGVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyMTQyMzMsImV4cCI6MjEwNDc5MDIzM30.JegRq0USoUKfUgKDM95gKz69-o0SpTEjp-FTlfS93qs";
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  const POST_SLUG = "{{ page.slug }}";
+  const POST_SLUG = {{ page.slug | jsonify }};
 
   const authDiv = document.getElementById('comments-auth');
   const listDiv = document.getElementById('comments-list');
@@ -95,73 +95,98 @@ layout: default
     return user;
   }
 
+  // SEGURANÇA: nada que vem do banco (nome, foto, texto do comentário) entra na página como HTML.
+  // Tudo é montado com textContent, então um comentário com código vira só texto e nunca roda.
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(k => node.setAttribute(k, attrs[k]));
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  // Só aceita foto de perfil com endereço https (a do Google); o resto vira foto vazia.
+  function safeImg(url, size) {
+    const img = el('img', { alt: '', width: size, height: size, loading: 'lazy', referrerpolicy: 'no-referrer',
+      style: 'width:' + size + 'px;height:' + size + 'px;border-radius:50%;flex-shrink:0;background:rgba(136,70,196,0.25);' });
+    try { if (url && new URL(url).protocol === 'https:') img.src = url; } catch (e) {}
+    return img;
+  }
+  const MAX_CHARS = 2000;
+
   async function renderAuth() {
     const user = await getUser();
+    authDiv.replaceChildren();
     if (user) {
-      authDiv.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <img src="${user.user_metadata.avatar_url}" style="width:32px;height:32px;border-radius:50%;">
-          <span>${user.user_metadata.full_name || user.email}</span>
-          <button id="logout-btn" style="margin-left:auto;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:20px;cursor:pointer;">Sair</button>
-        </div>
-        <textarea id="comment-input" placeholder="Escreve um comentário..." style="width:100%;min-height:70px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.03);color:inherit;font-family:inherit;"></textarea>
-        <button id="submit-comment" style="margin-top:8px;background:#FF2D55;color:#fff;border:none;padding:8px 20px;border-radius:24px;font-weight:600;cursor:pointer;">Comentar</button>
-      `;
-      document.getElementById('logout-btn').onclick = async () => {
-        await supabaseClient.auth.signOut();
-        renderAuth();
-      };
-      document.getElementById('submit-comment').onclick = submitComment;
+      const row = el('div', { style: 'display:flex;align-items:center;gap:10px;margin-bottom:12px;' });
+      row.appendChild(safeImg(user.user_metadata && user.user_metadata.avatar_url, 32));
+      row.appendChild(el('span', null, (user.user_metadata && user.user_metadata.full_name) || user.email));
+      const logout = el('button', { type: 'button', style: 'margin-left:auto;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:20px;cursor:pointer;' }, 'Sair');
+      logout.onclick = async () => { await supabaseClient.auth.signOut(); renderAuth(); renderComments(); };
+      row.appendChild(logout);
+      const input = el('textarea', { id: 'comment-input', maxlength: String(MAX_CHARS), placeholder: 'Escreve um comentário...',
+        style: 'width:100%;min-height:70px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.03);color:inherit;font-family:inherit;' });
+      const send = el('button', { type: 'button', style: 'margin-top:8px;background:#FF2D55;color:#fff;border:none;padding:8px 20px;border-radius:24px;font-weight:600;cursor:pointer;' }, 'Comentar');
+      send.onclick = submitComment;
+      authDiv.append(row, input, send);
     } else {
-      authDiv.innerHTML = `<button id="login-btn" style="display:flex;align-items:center;gap:8px;background:#8846C4;color:#fff;border:none;padding:10px 20px;border-radius:24px;font-weight:600;cursor:pointer;">Entrar com Google pra comentar</button>`;
-      document.getElementById('login-btn').onclick = async () => {
-        await supabaseClient.auth.signInWithOAuth({ provider: 'google' });
-      };
+      const login = el('button', { type: 'button', style: 'display:flex;align-items:center;gap:8px;background:#8846C4;color:#fff;border:none;padding:10px 20px;border-radius:24px;font-weight:600;cursor:pointer;' }, 'Entrar com Google pra comentar');
+      login.onclick = async () => { await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } }); };
+      authDiv.appendChild(login);
     }
   }
 
   async function submitComment() {
     const user = await getUser();
-    const content = document.getElementById('comment-input').value.trim();
+    if (!user) return renderAuth();
+    const input = document.getElementById('comment-input');
+    const content = input.value.trim().slice(0, MAX_CHARS);
     if (!content) return;
     const { error } = await supabaseClient.from('comments').insert({
       post_slug: POST_SLUG,
       user_id: user.id,
-      author_name: user.user_metadata.full_name || user.email,
-      author_avatar: user.user_metadata.avatar_url,
+      author_name: ((user.user_metadata && user.user_metadata.full_name) || user.email || 'Leitor').slice(0, 80),
+      author_avatar: user.user_metadata && user.user_metadata.avatar_url,
       content: content
     });
     if (!error) {
-      document.getElementById('comment-input').value = '';
+      input.value = '';
       renderComments();
     }
   }
 
   async function renderComments() {
-    const { data: comments } = await supabaseClient
+    const { data: comments, error } = await supabaseClient
       .from('comments')
       .select('*')
       .eq('post_slug', POST_SLUG)
       .order('created_at', { ascending: false });
 
+    listDiv.replaceChildren();
+    if (error) {
+      listDiv.appendChild(el('p', { style: 'opacity:0.6;' }, 'Os comentários estão fora do ar agora. Volta daqui a pouco.'));
+      return;
+    }
     const user = await getUser();
-
-    listDiv.innerHTML = (comments || []).map(c => `
-      <div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
-        <img src="${c.author_avatar}" style="width:36px;height:36px;border-radius:50%;">
-        <div style="flex:1;">
-          <strong>${c.author_name}</strong>
-          <p style="margin:4px 0;">${c.content}</p>
-          ${user && user.id === c.user_id ? `<button data-id="${c.id}" class="delete-comment" style="font-size:12px;color:#FF2D55;">Apagar</button>` : ''}
-        </div>
-      </div>
-    `).join('') || '<p style="opacity:0.6;">Nenhum comentário ainda. Seja o primeiro!</p>';
-
-    document.querySelectorAll('.delete-comment').forEach(btn => {
-      btn.onclick = async () => {
-        await supabaseClient.from('comments').delete().eq('id', btn.dataset.id);
-        renderComments();
-      };
+    if (!comments || !comments.length) {
+      listDiv.appendChild(el('p', { style: 'opacity:0.6;' }, 'Nenhum comentário ainda. Seja o primeiro!'));
+      return;
+    }
+    comments.forEach(c => {
+      const item = el('div', { style: 'display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);' });
+      item.appendChild(safeImg(c.author_avatar, 36));
+      const box = el('div', { style: 'flex:1;min-width:0;' });
+      box.appendChild(el('strong', null, c.author_name));
+      box.appendChild(el('p', { style: 'margin:4px 0;white-space:pre-line;overflow-wrap:anywhere;' }, c.content));
+      if (user && user.id === c.user_id) {
+        const del = el('button', { type: 'button', style: 'font-size:12px;color:#FF2D55;background:transparent;border:0;padding:0;cursor:pointer;' }, 'Apagar');
+        del.onclick = async () => {
+          if (!confirm('Apagar este comentário?')) return;
+          await supabaseClient.from('comments').delete().eq('id', c.id);
+          renderComments();
+        };
+        box.appendChild(del);
+      }
+      item.appendChild(box);
+      listDiv.appendChild(item);
     });
   }
 

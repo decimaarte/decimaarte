@@ -1,4 +1,5 @@
 ---
+published: true
 title: Basike Mouse Gamer Sem Fio RGB 3 Modos 2.4GHz + Bluetooth 5.1 12000DPI Recarregável Ergonômico com Luz LED
 categoria: mouses
 preco_original: ''

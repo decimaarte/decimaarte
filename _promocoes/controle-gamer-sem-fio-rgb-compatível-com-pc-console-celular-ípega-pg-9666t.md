@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Gamer Sem Fio RGB Compatível com PC Console Celular Ípega PG-9666T
 categoria: controles
 preco_original: ''

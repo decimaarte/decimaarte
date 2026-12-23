@@ -1,4 +1,5 @@
 ---
+published: true
 title: REDMAGIC 10 Air 520Hz celular gamer 12/16GB+256/512GB, Fino de 7,85mm, chip duplo Snapdragon 8 Gen 3+R3, 6000mAh
 categoria: celulares
 preco_original: ''

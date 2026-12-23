@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Amd Ryzen 5 5600gt, 16gb Ram, Placa De Video Radeon Vega 7, SSD 480GB, Fonte 550w
 categoria: kits
 preco_original: ''

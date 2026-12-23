@@ -1,4 +1,5 @@
 ---
+published: true
 title: Adaptador Conversor Ps2 Audio Vídeo Av Para Cabo Hdmi Premium
 categoria: acessorios-console
 preco_original: ''

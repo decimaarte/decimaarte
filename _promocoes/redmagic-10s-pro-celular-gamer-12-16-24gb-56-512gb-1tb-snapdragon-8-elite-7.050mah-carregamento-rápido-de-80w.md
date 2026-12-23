@@ -1,4 +1,5 @@
 ---
+published: true
 title: REDMAGIC 10S Pro Celular Gamer 12/16/24GB+ 56/512GB/1TB Snapdragon 8 Elite 7.050mAh Carregamento rápido de 80W
 categoria: celulares
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Playstation 5 Sem Fio DualSense Branco Edição Limitada Marathon - PS5
 categoria: controles
 preco_original: ''

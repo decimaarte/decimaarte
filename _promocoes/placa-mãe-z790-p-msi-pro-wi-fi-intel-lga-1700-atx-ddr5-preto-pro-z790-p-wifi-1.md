@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa-Mãe Z790-P MSI PRO Wi-Fi, Intel LGA 1700, ATX, DDR5, Preto - PRO Z790-P WIFI
 categoria: placas-mae
 preco_original: ''

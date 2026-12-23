@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe AORUS ELITE AMD AM4 Gigabyte B550M DDR4 Gamer
 categoria: placas-mae
 preco_original: ''

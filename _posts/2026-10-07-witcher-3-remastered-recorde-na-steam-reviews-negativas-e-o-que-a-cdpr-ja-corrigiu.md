@@ -1,7 +1,7 @@
 ---
+published: true
 title: 'Witcher 3 Remastered: recorde na Steam, reviews negativas e o que a CDPR já corrigiu'
 date: 2026-10-07T04:48:00-03:00
-last_modified_at: ''
 categories: noticias
 tags:
   - pc

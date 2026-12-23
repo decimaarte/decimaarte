@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe ASUS AMD Am4 B550M-Plus Tuf Gaming 4x DDR4 M-ATX
 categoria: placas-mae
 preco_original: ''

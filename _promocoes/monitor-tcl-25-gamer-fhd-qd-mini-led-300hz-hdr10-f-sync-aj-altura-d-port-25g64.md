@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor TCL 25" Gamer FHD QD MINI LED 300HZ HDR10 F-SYNC AJ ALTURA D-PORT 25G64
 categoria: monitores
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Pc Gamer Mcl, Amd Ryzen 5 3400g, 8gb Ddr4, Ssd 240gb
 categoria: kits
 preco_original: ''

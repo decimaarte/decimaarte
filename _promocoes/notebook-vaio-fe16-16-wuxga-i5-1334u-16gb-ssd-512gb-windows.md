@@ -1,4 +1,5 @@
 ---
+published: true
 title: Notebook Vaio FE16 16'' WUXGA I5-1334U 16GB SSD 512GB Windows
 categoria: notebooks
 preco_original: ''

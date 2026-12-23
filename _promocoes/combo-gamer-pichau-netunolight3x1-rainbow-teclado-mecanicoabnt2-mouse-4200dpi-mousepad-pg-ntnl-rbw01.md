@@ -1,4 +1,5 @@
 ---
+published: true
 title: Combo Gamer Pichau NetunoLight3x1,Rainbow,Teclado MecanicoABNT2,Mouse 4200DPI,Mousepad PG-NTNL-RBW01
 categoria: teclados
 preco_original: ''

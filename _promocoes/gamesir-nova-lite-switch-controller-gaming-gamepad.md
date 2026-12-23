@@ -1,4 +1,5 @@
 ---
+published: true
 title: GameSir Nova Lite Switch Controller Gaming Gamepad
 categoria: controles
 preco_original: ''

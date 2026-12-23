@@ -1,4 +1,5 @@
 ---
+published: true
 title: Teclado Mecanico Gamer Clanm Night Walker TK76, RGB, Switch Red, Preto
 categoria: teclados
 preco_original: ''

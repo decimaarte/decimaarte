@@ -1,4 +1,5 @@
 ---
+published: true
 title: Volante Joystick Para XBOX360 / XBOX ONE / PS2 / PS3 / PS4 / PC / NINTENDO SWITCH
 categoria: controles
 marcas: []

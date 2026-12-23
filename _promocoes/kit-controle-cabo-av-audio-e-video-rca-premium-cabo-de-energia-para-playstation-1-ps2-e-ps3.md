@@ -1,4 +1,5 @@
 ---
+published: true
 title: Kit Controle + Cabo Av Audio E Video Rca Premium + Cabo de Energia Para Playstation 1, Ps2 E Ps3
 categoria: controles
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor LG 24" Gamer 180Hz 1ms UltraGear 24GS60F-B
 categoria: monitores
 preco_original: ''

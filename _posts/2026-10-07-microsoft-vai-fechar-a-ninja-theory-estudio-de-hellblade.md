@@ -1,7 +1,7 @@
 ---
+published: true
 title: 'Ninja Theory, estúdio de Hellblade, começa a demitir: entenda a linha do tempo até o fechamento proposto'
 date: 2026-10-07T03:23:00-03:00
-last_modified_at: ''
 categories: noticias
 tags:
   - xbox

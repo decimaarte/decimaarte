@@ -1,4 +1,5 @@
 ---
+published: true
 title: Notebook Acer Aspire Go 15 AG15-71P-753G, Intel Core i7-13620H, 8GB RAM, SSD 256GB, 15.6" Full HD, Linux, Verde escuro - NX.JH6AL.008
 categoria: notebooks
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Console Sony PlayStation 5, Com Leitor de Discos, SSD 1TB, Controle Sem Fio DualSense + 2 Jogos
 categoria: consoles
 preco_original: ''

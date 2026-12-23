@@ -12,6 +12,7 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
+  - jekyll-redirect-from
 
 # Menu principal — "Guias" fica pronto no código mas oculto até ter o 1º guia publicado
 nav:
@@ -52,6 +53,11 @@ defaults:
       path: "admin"
     values:
       sitemap: false
+
+# Página do autor (byline das matérias e dados pro Google)
+autor:
+  nome: Deivisson Freitas
+  url: /autor/deivisson-freitas/
 
 exclude:
   - README.md

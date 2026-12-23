@@ -1,4 +1,5 @@
 ---
+published: true
 title: Controle Ipega PG-9023s Portátil Sem Fio BT 4.0 Controlador de Jogo Celular PC
 categoria: controles
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Gabinete Gamer Pichau Pouter 4B, Mid-Tower, Lateral de Vidro, Com 3 Fans, Preto, PG-PO4B-BK-3F
 categoria: gabinetes
 preco_original: ''

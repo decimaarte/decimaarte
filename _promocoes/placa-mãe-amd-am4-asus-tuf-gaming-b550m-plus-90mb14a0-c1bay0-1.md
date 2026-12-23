@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa-Mãe AMD AM4 Asus TUF GAMING B550M-Plus - 90MB14A0-C1BAY0
 categoria: placas-mae
 preco_original: ''

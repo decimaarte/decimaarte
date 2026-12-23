@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC GAMER COMPLETO GB1796 RYZEN 5 5500 SSD 480GB 16GB DDR4 RX 580 8GB MONITOR 24 100HZ
 categoria: kits
 preco_original: ''

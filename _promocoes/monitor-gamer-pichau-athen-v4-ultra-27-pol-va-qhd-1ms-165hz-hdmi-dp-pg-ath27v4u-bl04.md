@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Pichau Athen V4 Ultra, 27 Pol, VA, QHD, 1ms, 165Hz, HDMI/DP, PG-ATH27V4U-BL04
 categoria: monitores
 preco_original: ''

@@ -1,4 +1,5 @@
 ---
+published: true
 title: Placa Mãe MSI B550M-A PRO, DDR4, Socket AMD AM4, mATX, Chipset B550, MSIB550MAPRO
 categoria: placas-mae
 preco_original: ''

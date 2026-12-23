@@ -1,4 +1,5 @@
 ---
+published: true
 title: PC Gamer Ninja Trigger, AMD Ryzen 5 5600GT, 16GB DDR4, SSD 480GB
 categoria: kits
 preco_original: ''

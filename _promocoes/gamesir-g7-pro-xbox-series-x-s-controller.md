@@ -1,4 +1,5 @@
 ---
+published: true
 title: GameSir G7 Pro Xbox Series X|S Controller
 categoria: controles
 preco_original: ''

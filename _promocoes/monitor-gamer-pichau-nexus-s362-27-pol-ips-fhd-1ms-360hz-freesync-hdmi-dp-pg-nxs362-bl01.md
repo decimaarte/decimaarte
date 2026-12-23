@@ -1,4 +1,5 @@
 ---
+published: true
 title: Monitor Gamer Pichau Nexus S362, 27 Pol, IPS, FHD, 1ms, 360Hz, FreeSync, HDMI/DP, PG-NXS362-BL01
 categoria: monitores
 preco_original: ''

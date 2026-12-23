@@ -1,4 +1,5 @@
 ---
+published: true
 title: Teclado Mecanico Pichau Aurum V80, RGB, PTB, Switch Huano Vermelho, Preto, PG-ARMT-RGB01
 categoria: teclados
 preco_original: ''
