@@ -1,0 +1,26 @@
+{% assign a = site.data.autor %}
+{% assign autor_nome = page.author | default: site.autor.nome %}
+{% if a.bio and a.bio != '' and autor_nome == a.nome %}
+<aside class="author-box" aria-label="Sobre o autor">
+  {% if a.foto and a.foto != '' %}<img class="author-box-foto" src="{{ a.foto | relative_url }}" alt="Foto de {{ a.nome | escape }}" width="72" height="72" loading="lazy" decoding="async">{% endif %}
+  <div class="author-box-texto">
+    <span class="author-box-rotulo">Quem escreveu</span>
+    <a class="author-box-nome" href="{{ site.autor.url | relative_url }}" rel="author">{{ a.nome }}</a>
+    <p>{{ a.bio | escape }}</p>
+    <div class="author-box-links">
+      <a href="{{ site.autor.url | relative_url }}">Mais matérias dele</a>
+      <a href="{{ site.youtube_url }}" target="_blank" rel="noopener">Canal no YouTube ↗</a>
+    </div>
+  </div>
+</aside>
+<style>
+  .author-box { display: flex; gap: 16px; align-items: flex-start; margin: 36px 0 8px; padding: 18px 20px; background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); }
+  .author-box-foto { width: 72px; height: 72px; flex-shrink: 0; border-radius: 50%; object-fit: cover; margin: 0; border: 2px solid var(--purple-accent); }
+  .author-box-texto { min-width: 0; }
+  .author-box-rotulo { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+  .post-body .author-box a.author-box-nome { display: inline-block; margin: 2px 0 6px; font-family: var(--font-display); font-size: 22px; color: var(--text-main); text-decoration: none; }
+  .author-box p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+  .author-box-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 600; }
+  @media (max-width: 640px) { .author-box { flex-direction: column; align-items: center; text-align: center; } .author-box-links { justify-content: center; } }
+</style>
+{% endif %}
