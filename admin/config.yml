@@ -244,6 +244,14 @@ collections:
           - { label: "Validade das ofertas (dias)", name: "promocoes_validade_dias", widget: "number", value_type: "int", min: 1, required: false, hint: "Depois de quantos dias o preço de uma oferta é considerado velho. Padrão: 7." }
           - { label: "Esconder ofertas vencidas?", name: "promocoes_esconder_vencidas", widget: "boolean", required: false, default: false, hint: "Desligado = oferta velha continua na página com o aviso 'preço de dd/mm, pode ter mudado'. Ligado = oferta velha some da página (o arquivo continua aqui no painel)." }
 
+      - name: "sobre_o_autor"
+        label: "Sobre o autor (caixa no fim das matérias)"
+        file: "_data/autor.yml"
+        fields:
+          - { label: "Nome", name: "nome", widget: "string", hint: "Tem que ser igual ao campo Autor das matérias." }
+          - { label: "Foto (aparece redonda)", name: "foto", widget: "image", required: false, hint: "Foto quadrada, de rosto, pelo menos 300x300." }
+          - { label: "Texto curto sobre você", name: "bio", widget: "text", required: false, hint: "2 ou 3 frases. Enquanto estiver vazio, a caixa não aparece no site." }
+
   - name: "paginas"
     label: "Páginas fixas"
     label_singular: "Página"
