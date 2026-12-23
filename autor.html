@@ -5,6 +5,8 @@ permalink: /autor/deivisson-freitas/
 description: "Deivisson Freitas escreve as notícias e as curiosidades de desenvolvimento do Décima Arte e cria o canal Décima Arte no YouTube."
 ---
 
+{% if site.data.autor.foto and site.data.autor.foto != '' %}<img src="{{ site.data.autor.foto | relative_url }}" alt="Foto de Deivisson Freitas" width="140" height="140" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--purple-accent);display:block;margin:0 0 18px;">{% endif %}
+
 <p>Deivisson Freitas é o criador do Décima Arte: o canal no YouTube e este site. Aqui ele escreve as notícias do mundo dos games e as curiosidades de game dev (como os jogos são feitos, engines, ferramentas, bastidores e muito mais).</p>
 
 <p>Toda matéria traz as fontes no fim, com link pra quem quiser conferir. Achou um erro? Escreve pra <a href="mailto:{{ site.email }}">{{ site.email }}</a> que a gente corrige e avisa na matéria.</p>

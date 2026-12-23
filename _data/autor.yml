@@ -1,5 +1,5 @@
 # Caixa "Sobre o autor" no fim de cada matéria. Editável no painel: Textos do site > Sobre o autor.
 # Enquanto "bio" estiver vazio, a caixa não aparece no site.
 nome: Deivisson Freitas
-foto: ''
+foto: /assets/img/autor/deivisson-freitas.jpg
 bio: ''
