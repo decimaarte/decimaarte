@@ -4,7 +4,7 @@
 <aside class="author-box" aria-label="Sobre o autor">
   {% if a.foto and a.foto != '' %}<img class="author-box-foto" src="{{ a.foto | relative_url }}" alt="Foto de {{ a.nome | escape }}" width="72" height="72" loading="lazy" decoding="async">{% endif %}
   <div class="author-box-texto">
-    <span class="author-box-rotulo">Quem escreveu</span>
+    <span class="author-box-rotulo">Sobre o autor</span>
     <a class="author-box-nome" href="{{ site.autor.url | relative_url }}" rel="author">{{ a.nome }}</a>
     <p>{{ a.bio | escape }}</p>
     <div class="author-box-links">
