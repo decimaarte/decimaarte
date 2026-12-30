@@ -174,7 +174,7 @@ layout: default
     } else {
       const caixa = el('div', { class: 'coment-caixa' });
       caixa.appendChild(el('strong', null, 'Entra pra comentar'));
-      caixa.appendChild(el('p', null, 'É só usar a tua conta Google. Conta aí o que você achou.'));
+      caixa.appendChild(el('p', null, 'É só usar sua conta Google. Conta aí o que você achou.'));
       const login = el('button', { type: 'button', class: 'coment-btn' }, 'Entrar com Google');
       login.onclick = async () => { await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0] } }); };
       caixa.appendChild(login);

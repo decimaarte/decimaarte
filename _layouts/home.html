@@ -152,12 +152,15 @@ layout: default
       {% endfor %}
     </div>
 
+    {% comment %} O convite pra Promoções só aparece quando tem oferta cadastrada {% endcomment %}
+    {% if site.promocoes.size > 0 %}
   <div class="promo-block">
   <span class="card-cat">Promoções</span>
   <h4>{{ site.data.textos.promo_card_titulo }}</h4>
   <p>{{ site.data.textos.promo_card_texto }}</p>
   <a href="{{ '/promocoes/' | relative_url }}" style="color:#fff; font-weight:700; font-size:13px;">Ver todas →</a>
 </div>
+    {% endif %}
 
     <div class="sidebar-block sub-block">
       <div class="logo-badge" style="background:transparent; border:none;">

@@ -252,10 +252,10 @@ a.assina-nome:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Fim da matéria: continue lendo, assuntos e comentários */
 .post-bloco { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
-.post-bloco > h2 { margin: 0 0 12px; }
+.post-body .post-bloco > h2 { margin: 0 0 12px; }
 .continue { display: grid; }
-.continue a { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text-main); text-decoration: none; }
-.continue a:last-child { border-bottom: 0; }
+.post-body .continue a { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text-main); text-decoration: none; }
+.post-body .continue a:last-child { border-bottom: 0; }
 [data-theme="dark"] .post-body .continue a { color: var(--text-main); }
 .post-body .continue img { width: 124px; height: 84px; flex-shrink: 0; margin: 0; object-fit: cover; border-radius: 8px; background: var(--purple-dark); }
 .continue div { min-width: 0; }
@@ -500,3 +500,10 @@ footer { border-top: 1px solid var(--line); background: var(--bg-surface); paddi
 [data-theme="dark"] .post-header h1, [data-theme="dark"] .post-body h2,
 [data-theme="dark"] .promo-block h4, [data-theme="dark"] .sub-block h4, [data-theme="dark"] .simple-page h1 { letter-spacing: .02em; }
 [data-theme="dark"] .section-title { letter-spacing: .03em; }
+
+/* Contraste no tema escuro: o roxo da marca fica claro o bastante pra ler em letra pequena */
+[data-theme="dark"] .card-cat, [data-theme="dark"] .search-result-category { color: #B992EF; }
+[data-theme="dark"] .promo-block .card-cat { color: #fff; }
+[data-theme="dark"] .btn-news { color: #B992EF; }
+[data-theme="dark"] .btn-news:hover { color: #fff; }
+@media (max-width: 800px) { .post-newsletter-cta { margin-left: 16px; margin-right: 16px; } }

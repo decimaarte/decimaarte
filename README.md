@@ -40,6 +40,13 @@ O GitHub desliga sozinho os robôs agendados de repositório público depois de 
 - Estrutura do header/footer → `_includes/`
 - Layout de matérias/páginas → `_layouts/`
 
+### Matéria, menu e assuntos
+- **Linha fina** (a segunda linha, em roxo, embaixo do título): campo `subtitulo` na matéria. Vazio = o site usa a 1ª frase do resumo, se ela tiver até 170 letras.
+- **Tempo de leitura**: palavras do texto ÷ `leitura_palavras_por_minuto` (200, em `_config.yml`), arredondado.
+- **Menu e faixa de assuntos**: nomes e endereços em `_data/assuntos.yml`. Um link só aparece quando já existe matéria naquela categoria ou tag; na primeira publicada, aparece sozinho.
+- **Leia mais no meio do texto**: uma lista em que cada linha é só um link pra outra matéria do site ganha a bolinha colorida sozinha.
+- **Continue lendo**: 4 matérias, primeiro as que têm uma tag em comum.
+
 ## Painel de edição visual — acesso
 
 Acessa `decimaarte.com.br/admin` no navegador e loga com um **token de acesso pessoal (PAT)** do GitHub:
