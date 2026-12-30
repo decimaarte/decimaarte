@@ -64,7 +64,7 @@ def robos_agendados(pasta=".github/workflows"):
 def avaliar(arquivo, estado, ultima_boa, religado_agora, agora, desde=None):
     """Devolve o texto do problema, ou None se está tudo certo.
 
-    desde = quando o robô foi criado ou religado; robô novo ganha o prazo inteiro antes do aviso.
+    desde = quando o robô foi criado; robô novo ganha o prazo inteiro antes do aviso.
     """
     if estado == "disabled_manually":
         return None
@@ -112,8 +112,8 @@ def main():
 
         runs = gh_json(f"repos/{repo}/actions/workflows/{w['id']}/runs?status=success&per_page=1")["workflow_runs"]
         ultima = ts(runs[0]["created_at"]) if runs else None
-        # updated_at muda quando o robô é criado, desligado ou religado
-        problema = avaliar(arquivo, estado, ultima, religado, agora, desde=data_iso(w.get("updated_at")))
+        # created_at, e não updated_at: o updated_at muda a cada renovação aí em cima e esconderia um robô parado
+        problema = avaliar(arquivo, estado, ultima, religado, agora, desde=data_iso(w.get("created_at")))
         if problema:
             problemas.append(f"**{nome}**: {problema}")
         if estado != "disabled_manually":
@@ -160,7 +160,7 @@ def main():
 
 
 def data_iso(texto):
-    """updated_at de workflow vem com milissegundos ou fuso (2026-12-23T16:32:21.000Z)."""
+    """created_at de workflow vem com milissegundos ou fuso (2026-12-23T16:32:21.000Z)."""
     if not texto:
         return None
     return datetime.fromisoformat(texto.replace("Z", "+00:00")).astimezone(UTC)
