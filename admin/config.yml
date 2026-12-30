@@ -72,13 +72,17 @@ collections:
     folder: "_promocoes"
     create: true
     slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
     view_groups:
       - label: "Categoria"
         field: categoria
+    view_filters:
+      - { label: "Rascunhos", field: published, pattern: false }
+    # Os 5 primeiros campos bastam pra publicar uma oferta. O resto é opcional.
     fields:
-      - { label: "Publicar no site?", name: "published", widget: "boolean", required: true, default: true, hint: "Ligado = aparece na página Promoções. Desligado = rascunho, só aqui no painel. As ofertas que o Claude prepara chegam desligadas: confira o preço, troque o link pelo seu link de afiliado se precisar e ligue pra publicar." }
-      - { label: "Nome do produto", name: "title", widget: "string" }
-      - label: "Categoria"
+      - { label: "1. Link de afiliado", name: "link", widget: "string", hint: "Cole aqui o link que a loja te deu. A loja é reconhecida sozinha." }
+      - { label: "2. Nome do produto", name: "title", widget: "string", hint: "Curto: tipo + marca + modelo + 1 detalhe. Ex.: Monitor LG UltraGear 24, 180 Hz. No celular aparecem 2 linhas." }
+      - label: "3. Categoria"
         name: "categoria"
         widget: "select"
         options:
@@ -113,12 +117,19 @@ collections:
           - { label: "Jogos & Keys", value: "jogos-keys" }
           - { label: "Gift Cards", value: "gift-cards" }
           - { label: "Pra quem tá começando", value: "pra-quem-ta-comecando" }
-      - label: "Marcas (pode marcar várias: fabricante, chip...)"
+      - { label: "4. Preço", name: "preco_promo", widget: "string", required: false, hint: "Ex.: R$ 1.499,99. Pode deixar vazio: a oferta aparece com o botão 'Ver preço na loja'." }
+      - { label: "5. Foto do produto", name: "image", widget: "image", required: false, hint: "Sem foto, aparece o logo do site no lugar." }
+      - { label: "Preço de antes (opcional)", name: "preco_original", widget: "string", required: false, hint: "Só se a loja mostrar o preço antigo. O site calcula a % de desconto." }
+      - { label: "Cupom (opcional)", name: "cupom", widget: "string", required: false, hint: "Só o código. Vira um botão que copia no toque." }
+      - { label: "Por que vale a pena (opcional)", name: "nota", widget: "string", required: false, hint: "Uma frase tua sobre o produto. Aparece embaixo do nome." }
+      - { label: "Minha escolha?", name: "destaque", widget: "boolean", required: false, default: false, hint: "Ligado = ganha o selo 'Minha escolha' e aparece antes das outras." }
+      - { label: "Ordem entre as escolhas (opcional)", name: "prioridade_destaque", widget: "number", required: false, hint: "Só vale com 'Minha escolha?' ligado. 1 aparece primeiro." }
+      - label: "Marcas (opcional)"
         name: "marcas"
         widget: "select"
         multiple: true
         required: false
-        hint: "Ex.: placa-mãe ASRock com Ryzen = ASRock + AMD. Marca que não está na lista? Me avise que eu adiciono."
+        hint: "Só ajuda a busca da página. Ex.: placa-mãe ASRock com Ryzen = ASRock + AMD. Marca que não está na lista? Me avise que eu adiciono."
         options:
           - { label: "8BitDo", value: "8BitDo" }
           - { label: "Acer", value: "Acer" }
@@ -204,11 +215,8 @@ collections:
           - { label: "XP-Pen", value: "XP-Pen" }
           - { label: "XPG", value: "XPG" }
           - { label: "Zotac", value: "Zotac" }
-      - { label: "Preço original", name: "preco_original", widget: "string", required: false }
-      - { label: "Preço com desconto", name: "preco_promo", widget: "string" }
-      - { label: "Código de cupom (se tiver)", name: "cupom", widget: "string", required: false }
-      - { label: "Link de afiliado", name: "link", widget: "string" }
-      - label: "Loja (preenche só se a etiqueta automática não aparecer — links Awin/tidd.ly não dão pra reconhecer sozinhos)"
+      - label: "Loja (opcional)"
+        hint: "O site descobre a loja pelo link. Só escolha aqui se o nome da loja não aparecer na oferta."
         name: "loja_manual"
         widget: "select"
         required: false
@@ -221,10 +229,8 @@ collections:
           - { label: "Shopee", value: "Shopee" }
           - { label: "AliExpress", value: "AliExpress" }
           - { label: "Nuuvem", value: "Nuuvem" }
-      - { label: "Imagem do produto", name: "image", widget: "image", required: false }
-      - { label: "Data (dia em que o preço foi conferido)", name: "date", widget: "datetime", hint: "Aparece no card como 'Preço visto em ...'. Quando atualizar o preço, atualize esta data também. Oferta mais velha que o prazo de validade (em Textos do site) ganha o aviso 'pode ter mudado'." }
-      - { label: "Destaque (Em Alta)", name: "destaque", widget: "boolean", required: false, default: false, hint: "Marque manualmente quando o produto estiver vendendo bem de verdade (não só recebido clique)" }
-      - { label: "Prioridade no destaque", name: "prioridade_destaque", widget: "number", required: false, hint: "Só importa se 'Destaque' estiver marcado. Números menores aparecem primeiro (1 = topo de tudo). Deixe em branco se não quiser controlar a ordem entre os destaques." }
+      - { label: "Dia em que o preço foi visto", name: "date", widget: "datetime", default: "{{now}}", hint: "Já vem com a data de hoje. Aparece como 'Preço visto em ...'. Conferiu o preço de novo? Atualize esta data e a oferta ganha mais uma semana no ar." }
+      - { label: "Publicar no site?", name: "published", widget: "boolean", required: true, default: true, hint: "Ligado = aparece na página. Desligado = rascunho, só aqui no painel." }
 
   - name: "textos"
     label: "Textos do site"
@@ -234,6 +240,9 @@ collections:
         file: "_data/textos.yml"
         fields:
           - { label: "Aviso de afiliado (página Promoções)", name: "promocoes_aviso", widget: "text" }
+          - { label: "Aviso de afiliado curto (sempre à vista em Promoções)", name: "promocoes_aviso_curto", widget: "string", hint: "O aviso completo abre no 'Saiba mais'." }
+          - { label: "Título quando não tem oferta no ar", name: "promocoes_vazia_titulo", widget: "string" }
+          - { label: "Texto quando não tem oferta no ar", name: "promocoes_vazia_texto", widget: "text" }
           - { label: "Texto de introdução (página Promoções)", name: "promocoes_intro", widget: "text" }
           - { label: "Texto de introdução (página Apoie)", name: "apoie_intro", widget: "text" }
           - { label: "Texto da página Sobre", name: "sobre_texto", widget: "text" }
@@ -242,7 +251,7 @@ collections:
           - { label: "Título do card de promoções (home)", name: "promo_card_titulo", widget: "string" }
           - { label: "Texto do card de promoções (home)", name: "promo_card_texto", widget: "text" }
           - { label: "Validade das ofertas (dias)", name: "promocoes_validade_dias", widget: "number", value_type: "int", min: 1, required: false, hint: "Depois de quantos dias o preço de uma oferta é considerado velho. Padrão: 7." }
-          - { label: "Esconder ofertas vencidas?", name: "promocoes_esconder_vencidas", widget: "boolean", required: false, default: false, hint: "Desligado = oferta velha continua na página com o aviso 'preço de dd/mm, pode ter mudado'. Ligado = oferta velha some da página (o arquivo continua aqui no painel)." }
+          - { label: "Esconder ofertas vencidas?", name: "promocoes_esconder_vencidas", widget: "boolean", required: false, default: true, hint: "Desligado = oferta velha continua na página com o aviso 'preço de dd/mm, pode ter mudado'. Ligado = oferta velha some da página (o arquivo continua aqui no painel)." }
 
       - name: "sobre_o_autor"
         label: "Sobre o autor (caixa no fim das matérias)"

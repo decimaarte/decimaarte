@@ -1,0 +1,61 @@
+# Botões da página Promoções. Cada grupo é um botão; as categorias aparecem embaixo quando a pessoa toca no grupo.
+# O "id" da categoria tem que ser igual ao "value" do seletor de Categoria no admin/config.yml.
+# Grupo ou categoria sem oferta no ar não aparece no site.
+- id: pecas
+  nome: Peças de PC
+  categorias:
+    - { id: placas-de-video, nome: Placas de vídeo }
+    - { id: processadores, nome: Processadores }
+    - { id: placas-mae, nome: Placas-mãe }
+    - { id: memoria-ram, nome: Memória RAM }
+    - { id: armazenamento, nome: SSD e HD }
+    - { id: fontes, nome: Fontes }
+    - { id: gabinetes, nome: Gabinetes }
+    - { id: coolers, nome: Coolers }
+- id: telas
+  nome: Monitores e TVs
+  categorias:
+    - { id: monitores, nome: Monitores }
+    - { id: tvs, nome: TVs }
+    - { id: suportes-monitor, nome: Suportes }
+- id: controles-consoles
+  nome: Controles e consoles
+  categorias:
+    - { id: controles, nome: Controles }
+    - { id: consoles, nome: Consoles }
+    - { id: acessorios-console, nome: Acessórios de console }
+- id: perifericos
+  nome: Mouse, teclado e som
+  categorias:
+    - { id: mouses, nome: Mouses }
+    - { id: teclados, nome: Teclados }
+    - { id: headsets, nome: Headsets e fones }
+    - { id: mousepads, nome: Mousepads }
+    - { id: caixas-de-som, nome: Caixas de som }
+    - { id: cabos-acessorios, nome: Cabos e acessórios }
+- id: jogos
+  nome: Jogos
+  categorias:
+    - { id: jogos-keys, nome: Jogos e keys }
+    - { id: gift-cards, nome: Gift cards }
+- id: criador
+  nome: Pra criar conteúdo
+  categorias:
+    - { id: microfones, nome: Microfones }
+    - { id: webcams, nome: Webcams }
+    - { id: mesas-digitalizadoras, nome: Mesas digitalizadoras }
+- id: setup
+  nome: Cadeiras e mesas
+  categorias:
+    - { id: cadeiras-mesas, nome: Cadeiras }
+    - { id: mesas-escrivaninhas, nome: Mesas }
+- id: notebooks-celulares
+  nome: Notebooks e celulares
+  categorias:
+    - { id: notebooks, nome: Notebooks }
+    - { id: celulares, nome: Celulares }
+- id: pcs-kits
+  nome: PCs e kits
+  categorias:
+    - { id: kits, nome: Kits completos }
+    - { id: pra-quem-ta-comecando, nome: Pra quem tá começando }
