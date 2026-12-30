@@ -1,1 +1,0 @@
-window.toggleTheme=function(){var h=document.documentElement;h.hasAttribute("data-theme")?h.removeAttribute("data-theme"):h.setAttribute("data-theme","dark")}
