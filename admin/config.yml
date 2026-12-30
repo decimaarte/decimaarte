@@ -30,6 +30,7 @@ collections:
     fields:
       - { label: "Publicar no site?", name: "published", widget: "boolean", required: true, default: true, hint: "Ligado = aparece no site. Desligado = rascunho: fica salvo aqui no painel, mas ninguém vê no site. Os rascunhos que o Claude prepara chegam desligados: leia, ajuste e ligue pra publicar." }
       - { label: "Título", name: "title", widget: "string" }
+      - { label: "Linha fina (a segunda linha, embaixo do título)", name: "subtitulo", widget: "string", required: false, hint: "Uma frase curta que completa o título, sem repetir. Ex.: Jogo sai em 08/10 pra PC, PS5 e Xbox. Se ficar vazio, o site usa a primeira frase do Resumo (quando ela for curta)." }
       - { label: "Data (horário de Brasília)", name: "date", widget: "datetime", input_timezone: "America/Sao_Paulo", hint: "Data e hora de Brasília. Se for no futuro, a matéria fica agendada e entra no ar sozinha (até ~15 min depois da hora)." }
       - { label: "Atualizado em (opcional)", name: "last_modified_at", widget: "datetime", required: false, input_timezone: "America/Sao_Paulo", hint: "Só preencha se mudar a matéria de forma importante (nova informação, correção). Aparece 'Atualizado em ...' embaixo do título. Não mexa na Data original." }
       - label: "Categoria"

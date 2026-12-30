@@ -1,0 +1,16 @@
+# Nome bonito e endereço de cada categoria e tag. O que tem "faixa: true" aparece na faixa de assuntos e no menu,
+# mas SÓ quando já existe pelo menos uma matéria com aquela tag. Publicou a primeira, o link aparece sozinho.
+noticias:         { nome: "Notícias", url: "/noticias/" }
+curiosidades-dev: { nome: "Curiosidades Dev", url: "/curiosidades-dev/" }
+gameplays:        { nome: "Gameplays", url: "/gameplays/" }
+lancamentos:      { nome: "Lançamentos", url: "/categoria/lancamentos/", faixa: true }
+pc:               { nome: "PC", url: "/categoria/pc/", faixa: true }
+playstation:      { nome: "PlayStation", url: "/categoria/playstation/", faixa: true }
+xbox:             { nome: "Xbox", url: "/categoria/xbox/", faixa: true }
+nintendo:         { nome: "Nintendo", url: "/categoria/nintendo/", faixa: true }
+tech:             { nome: "Tech", url: "/categoria/tech/", faixa: true }
+indie:            { nome: "Indie", url: "/categoria/indie/", faixa: true }
+game-design:      { nome: "Game Design", url: "/categoria/game-design/", faixa: true }
+retro:            { nome: "Retro", url: "/categoria/retro/", faixa: true }
+jogos-gratis:     { nome: "Jogos grátis da semana", url: "/categoria/jogos-gratis/", faixa: true }
+gift-cards:       { nome: "Gift Cards" }

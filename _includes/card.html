@@ -1,0 +1,10 @@
+{%- assign c_post = include.post -%}
+{%- assign c_cat = c_post.categories | first -%}
+<a href="{{ c_post.url | relative_url }}" class="card">
+  <img class="card-img" src="{{ c_post.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">{{ site.data.assuntos[c_cat].nome | default: c_cat }}</span>
+    <h3>{{ c_post.title }}</h3>
+    <div class="card-meta"><span>{{ c_post.author | default: site.autor.nome }}</span> · <span>{{ c_post.date | date: "%d/%m/%Y" }}</span></div>
+  </div>
+</a>
