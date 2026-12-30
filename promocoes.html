@@ -1,645 +1,387 @@
 ---
 layout: default
 title: Promoções
+description: "Ofertas de hardware, periféricos, consoles e jogos escolhidas pelo Décima Arte, com a data em que cada preço foi visto."
 ---
+{% assign t = site.data.textos %}
 <style>
-  /* ---- Cupom copiável ---- */
-  .promo-coupon-btn { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; margin-top: 6px; padding: 4px 10px; border: 1px dashed var(--pink-accent); border-radius: 8px; background: transparent; color: var(--pink-accent); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; transition: background .15s ease, color .15s ease; }
-  .promo-coupon-btn:hover { background: rgba(255, 45, 85, .08); }
-  .promo-coupon-btn strong { font-weight: 800; letter-spacing: .3px; word-break: break-all; }
-  .promo-coupon-hint { font-size: 11px; font-weight: 700; opacity: .7; text-transform: uppercase; }
-  .promo-coupon-btn.copied { border-style: solid; background: var(--pink-accent); color: #fff; }
-  .promo-coupon-btn.copied .promo-coupon-hint { opacity: 1; }
+  .pp { padding-top: 32px; padding-bottom: 60px; }
+  .pp h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 5vw, 40px); line-height: 1.1; margin: 0 0 6px; }
+  .pp-intro { margin: 0 0 14px; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+  .pp [hidden] { display: none !important; }
+  .pp button, .pp select, .pp input { font-family: var(--font-body); color: var(--text-main); }
+  .pp :focus-visible { outline: 2px solid var(--pink-accent); outline-offset: 2px; }
 
-  /* ---- Barra de busca + botão Filtros (celular) ---- */
-  .promo-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
-  .promo-toolbar .promo-search-input { flex: 1; min-width: 0; }
-  .promo-filter-open { display: none; align-items: center; gap: 8px; flex-shrink: 0; background: var(--purple-accent); color: #fff; border: 0; border-radius: 999px; padding: 11px 18px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; }
-  .promo-filter-badge { background: var(--pink-accent); color: #fff; border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  /* Aviso de afiliado: a frase curta fica sempre à vista, o texto completo abre no toque */
+  .pp-aviso { margin: 0 0 18px; font-size: 13.5px; line-height: 1.5; color: var(--text-muted); }
+  .pp-aviso summary { cursor: pointer; padding: 6px 0; }
+  .pp-aviso summary u { text-underline-offset: 3px; white-space: nowrap; }
+  .pp-aviso p { margin: 4px 0 0; max-width: 72ch; }
 
-  /* ---- Layout: coluna lateral + produtos ---- */
-  /* Página não 'pula' quando a quantidade de produtos muda: sem ancoragem automática do navegador e com altura mínima estável */
-  html, body { overflow-anchor: none; }
-  .promo-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; min-height: calc(100vh - 106px); }
-  .promo-main .promo-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  /* Busca, loja e ordem */
+  .pp-busca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 6px; }
+  .pp-busca input { grid-column: 1 / -1; }
+  .pp-busca input, .pp-busca select { width: 100%; min-width: 0; height: 46px; padding: 0 14px; font-size: 16px; background: var(--bg-surface); border: 1px solid var(--line); border-radius: 12px; }
+  .pp-busca input::placeholder { color: var(--text-muted); opacity: 1; }
 
-  .promo-sidebar { position: sticky; top: 86px; max-height: calc(100vh - 106px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-  .promo-sidebar-head, .promo-sidebar-foot { display: none; }
-  .pf-section { margin-bottom: 20px; }
-  .pf-section:last-child { margin-bottom: 0; }
-  .pf-section h3 { margin: 0 0 8px; font-family: var(--font-body); font-size: 11.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--text-muted); }
+  /* Botões de categoria: ficam presos no alto enquanto a lista rola */
+  .pp-cats { position: sticky; top: var(--pp-topo, 0px); z-index: 20; margin: 0 -24px 12px; padding: 8px 0; background: var(--bg-deep); border-bottom: 1px solid var(--line); }
+  .pp-linha { display: flex; gap: 8px; overflow-x: auto; padding: 4px 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pp-linha::-webkit-scrollbar { display: none; }
+  .pp-chip { flex: none; height: 44px; padding: 0 16px; font-size: 14.5px; font-weight: 700; background: var(--bg-surface); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .pp-chip span { margin-left: 4px; font-weight: 500; color: var(--text-muted); }
+  .pp-chip[aria-pressed="true"] { background: var(--purple-accent); border-color: var(--purple-accent); color: #fff; }
+  .pp-chip[aria-pressed="true"] span { color: #fff; }
+  .pp-sub .pp-chip { height: 40px; padding: 0 14px; font-size: 13.5px; font-weight: 600; background: transparent; }
+  .pp-sub .pp-chip[aria-pressed="true"] { background: var(--purple-dark); border-color: var(--purple-accent); color: var(--text-main); }
 
-  .pf-cat { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; background: transparent; border: 0; border-radius: 8px; padding: 7px 10px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--text-muted); text-align: left; cursor: pointer; transition: background .15s ease, color .15s ease; }
-  .pf-cat:hover { background: var(--purple-dark); color: var(--text-main); }
-  .pf-cat.active { background: var(--purple-accent); color: #fff; }
-  .pf-count { font-size: 11.5px; font-weight: 700; opacity: .65; flex-shrink: 0; }
-  /* opção sem produto no filtro atual: fica no lugar, só apagada (assim a lista não pula) */
-  .pf-cat.pf-zero { opacity: .4; }
-  .pf-opt.pf-zero { opacity: .35; cursor: default; }
-  .pf-opt.pf-zero:hover { background: transparent; }
-  .pf-opt.pf-zero input { cursor: default; }
-  .pf-group.pf-zero > summary { opacity: .45; }
+  .pp-total { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 36px; margin: 0 0 8px; font-size: 14px; color: var(--text-muted); }
+  .pp-limpar { background: none; border: 0; min-height: 44px; padding: 0; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  .pf-group { margin-top: 2px; }
-  .pf-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 800; color: var(--text-main); cursor: pointer; list-style: none; }
-  .pf-group > summary::-webkit-details-marker { display: none; }
-  .pf-group > summary::before { content: "▸"; font-size: 11px; color: var(--text-muted); transition: transform .15s ease; margin-right: 2px; }
-  .pf-group[open] > summary::before { transform: rotate(90deg); }
-  .pf-group > summary .pf-label { flex: 1; }
-  .pf-group > summary:hover { background: var(--purple-dark); }
-  .pf-group-body { padding: 2px 0 6px 14px; }
+  /* Oferta: no celular é uma linha (foto + texto), no PC vira card em grade */
+  .pp-lista { display: grid; gap: 12px; }
+  .of { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: calc(var(--pp-topo, 0px) + 130px); transition: border-color .15s ease; }
+  .of:hover { border-color: var(--purple-accent); }
+  .of.of-alvo { border-color: var(--purple-accent); box-shadow: 0 0 0 2px var(--purple-accent); }
+  .of-img { width: 104px; height: 104px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .of-img img { width: 100%; height: 100%; object-fit: contain; }
+  .of-img.of-semfoto { background: var(--purple-dark); }
+  .of-semfoto img { width: 56px; height: 56px; opacity: .8; }
+  .of-txt { min-width: 0; display: flex; flex-direction: column; }
+  .of-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .of-escolha { padding: 1px 8px; border-radius: 6px; background: var(--purple-accent); color: #fff; font-size: 12px; font-weight: 700; }
+  .of h2 { margin: 0; font-family: var(--font-body); font-size: 15.5px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .of h2 span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .of h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* o card inteiro abre a oferta */
+  .of h2 a:focus-visible { outline: none; }
+  .of:has(h2 a:focus-visible) { outline: 2px solid var(--pink-accent); outline-offset: 2px; }
+  .of-nota { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+  .of-preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 6px; }
+  .of-preco strong { font-size: 19px; font-weight: 800; }
+  .of-preco s { font-size: 13.5px; color: var(--text-muted); }
+  .of-off { font-size: 13px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: var(--purple-dark); }
+  .of-visto { margin: 1px 0 0; font-size: 13px; color: var(--text-muted); }
+  .of-cupom { position: relative; z-index: 1; align-self: flex-start; max-width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 12px; font-size: 14px; text-align: left; background: transparent; border: 1.5px dashed var(--purple-accent); border-radius: 10px; cursor: pointer; overflow-wrap: anywhere; }
+  .of-cupom.copiado { border-style: solid; background: var(--purple-dark); }
+  .of-btn { display: flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--purple-accent); color: #fff; font-size: 14.5px; font-weight: 700; text-align: center; }
 
-  .pf-opt { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; font-size: 13.5px; color: var(--text-main); cursor: pointer; }
-  .pf-opt:hover { background: var(--purple-dark); }
-  .pf-opt input { accent-color: var(--purple-accent); width: 16px; height: 16px; margin: 0; flex-shrink: 0; cursor: pointer; }
-  .pf-opt .pf-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pp-mais { display: block; margin: 18px auto 0; min-height: 48px; padding: 0 28px; font-size: 15px; font-weight: 700; background: var(--bg-surface); border: 1px solid var(--purple-accent); border-radius: 999px; cursor: pointer; }
+  .pp-vazio { padding: 36px 20px; text-align: center; background: var(--bg-surface); border: 1px solid var(--line); border-radius: 14px; }
+  .pp-vazio h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.15; }
+  .pp-vazio p { margin: 0 auto 18px; max-width: 46ch; font-size: 15.5px; color: var(--text-muted); }
+  .pp-vazio div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .pp-vazio a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--purple-accent); border-radius: 999px; font-size: 14.5px; font-weight: 700; }
+  .pp-vazio a:first-child { background: var(--purple-accent); color: #fff; }
+  .pp-saiu { margin: 0 0 14px; padding: 12px 14px; font-size: 14.5px; background: var(--purple-dark); border-radius: 10px; }
 
-  /* ---- Resultado + filtros ativos ---- */
-  .promo-result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; min-height: 36px; }
-  .promo-total { font-size: 13.5px; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
-  .pf-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-dark); color: var(--text-main); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .pf-chip:hover { border-color: var(--pink-accent); }
-  .pf-clear { background: transparent; border: 0; padding: 4px 6px; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--pink-accent); cursor: pointer; text-decoration: underline; }
-  /* ---- Validade do preço ---- */
-  .promo-seen { margin-top: 4px; font-size: 11.5px; line-height: 1.35; color: var(--text-muted); }
-  .promo-card.promo-old .promo-seen { color: var(--pink-accent); font-weight: 700; }
-  .promo-card.promo-old .promo-card-img { filter: grayscale(.35); opacity: .85; }
-  .promo-empty { display: none; text-align: center; padding: 48px 16px; color: var(--text-muted); font-size: 15px; }
-  .promo-empty .pf-clear { display: block; margin: 10px auto 0; font-size: 14px; }
-
-  .promo-jump { position: fixed; top: 92px; right: 24px; z-index: 40; display: none; align-items: center; gap: 6px; background: var(--pink-accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-family: var(--font-body); font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); }
-  .promo-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 299; }
-  .promo-overlay.show { display: block; }
-  body.promo-lock { overflow: hidden; }
-
-  /* ---- Celular / tablet: coluna vira painel "Filtros" ---- */
-  @media (max-width: 900px) {
-    .promo-layout { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .promo-jump { top: auto; bottom: 20px; right: 16px; }
-    .promo-filter-open { display: inline-flex; }
-    .promo-sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: min(88vw, 340px); max-height: none; z-index: 300; border-radius: 0; border-width: 0 1px 0 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; transform: translateX(-102%); transition: transform .22s ease; }
-    .promo-sidebar.open { transform: translateX(0); }
-    .promo-sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 800; }
-    .promo-sidebar-close { background: transparent; border: 0; font-size: 22px; line-height: 1; color: var(--text-main); cursor: pointer; padding: 4px 8px; }
-    .promo-sidebar-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; -webkit-overflow-scrolling: touch; }
-    .promo-sidebar-foot { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg-surface); }
-    .promo-sidebar-foot .promo-cta { flex: 1; margin-top: 0; border: 0; cursor: pointer; font-family: var(--font-body); }
-    .pf-cat, .pf-group > summary, .pf-opt { padding-top: 9px; padding-bottom: 9px; }
-  }
   @media (max-width: 640px) {
-    .promo-main .promo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    /* Nesta página o topo do site rola junto, pra sobrar tela pras ofertas */
+    header.site-head { position: static; }
+    .pp { padding: 22px 16px 44px; }
+    .pp-cats { margin: 0 -16px 10px; }
+    .pp-linha { padding: 4px 16px; }
   }
+  @media (min-width: 641px) {
+    .pp-busca { grid-template-columns: minmax(0, 1fr) 190px 190px; }
+    .pp-busca input { grid-column: auto; }
+    .pp-lista { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .of { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 14px; }
+    .of-img { width: 100%; height: 170px; }
+    .of h2 span { -webkit-line-clamp: 3; }
+    .of-btn { margin-top: auto; }
+    .of-meio { padding-bottom: 12px; }
+    .pp-linha { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .of { transition: none; } }
 </style>
 
-<div class="wrap" style="padding-top:44px;padding-bottom:60px;">
+<div class="wrap pp" id="pp">
+  <h1>Promoções</h1>
+  <p class="pp-intro">{{ t.promocoes_intro }}</p>
+  <details class="pp-aviso">
+    <summary>{{ t.promocoes_aviso_curto }} <u>Saiba mais</u></summary>
+    <p>{{ t.promocoes_aviso }}</p>
+  </details>
 
-<h1 style="font-family:var(--font-display);font-weight:400;font-size:clamp(28px,4vw,38px);margin:0 0 20px;">Promoções</h1>
+  {% comment %} Em destaque (Minha escolha) primeiro, por prioridade; depois as mais novas. {% endcomment %}
+  {% assign todas = site.promocoes | sort: 'date' | reverse %}
+  {% assign escolhas = todas | where: 'destaque', true %}
+  {% assign resto = todas | where_exp: 'p', 'p.destaque != true' %}
+  {% assign com_prio = escolhas | where_exp: 'p', 'p.prioridade_destaque' | sort: 'prioridade_destaque' %}
+  {% assign sem_prio = escolhas | where_exp: 'p', 'p.prioridade_destaque == nil' %}
+  {% assign ofertas = com_prio | concat: sem_prio | concat: resto %}
 
-<div class="affiliate-notice" style="align-items:flex-start;">
-  <div><strong>Aviso:</strong> {{ site.data.textos.promocoes_aviso }}</div>
-</div>
-
-<p style="font-size:16px;line-height:1.7;color:var(--text-main);margin:24px 0 28px;">{{ site.data.textos.promocoes_intro }}</p>
-
-<div class="promo-toolbar">
-  <input type="text" id="promo-search" placeholder="Buscar por nome do produto..." class="promo-search-input" autocomplete="off">
-  <button type="button" id="promo-filter-open" class="promo-filter-open" aria-controls="promo-sidebar" aria-expanded="false">Filtros <span id="promo-filter-badge" class="promo-filter-badge" style="display:none;">0</span></button>
-</div>
-
-{% comment %}
-  Grupos e categorias da coluna lateral.
-  Formato: grupos separados por ^ ; dentro do grupo "Nome#cat1|Rótulo~cat2|Rótulo".
-  O código da categoria tem que ser igual ao "value" do seletor de Categoria no admin/config.yml.
-  Categoria sem nenhum produto não aparece; grupo sem produto também não.
-{% endcomment %}
-{% assign grupos_defs = "Componentes#placas-de-video|Placas de Vídeo~processadores|Processadores~placas-mae|Placas-Mãe~memoria-ram|Memória RAM~armazenamento|Armazenamento~fontes|Fontes~gabinetes|Gabinetes~coolers|Coolers^Monitores &amp; TVs#monitores|Monitores~tvs|TVs^Periféricos &amp; Áudio#teclados|Teclados~mouses|Mouses~headsets|Headsets e Fones~microfones|Microfones~caixas-de-som|Caixas de Som~webcams|Webcams~mousepads|Mousepads~suportes-monitor|Suportes de Monitor~cabos-acessorios|Cabos e Acessórios^Consoles &amp; Controles#consoles|Consoles~acessorios-console|Acessórios de Console~controles|Controles^Cadeiras &amp; Mesas#cadeiras-mesas|Cadeiras~mesas-escrivaninhas|Mesas e Escrivaninhas~mesas-digitalizadoras|Mesas Digitalizadoras^Notebooks &amp; Celulares#notebooks|Notebooks~celulares|Celulares^Kits &amp; Jogos#kits|Kits Completos~jogos-keys|Jogos &amp; Keys~gift-cards|Gift Cards~pra-quem-ta-comecando|Pra quem tá começando" | split: "^" %}
-
-<div class="promo-overlay" id="promo-overlay"></div>
-<button type="button" class="promo-jump" id="promo-jump"><span aria-hidden="true">&uarr;</span> <span id="promo-jump-label">Voltar ao topo</span></button>
-
-<div class="promo-layout">
-
-  <aside class="promo-sidebar" id="promo-sidebar" aria-label="Filtros de promoções">
-    <div class="promo-sidebar-head">
-      <span>Filtros</span>
-      <button type="button" class="promo-sidebar-close" id="promo-sidebar-close" aria-label="Fechar filtros">&times;</button>
+  <div id="pp-area"{% if ofertas.size == 0 %} hidden{% endif %}>
+    <div class="pp-busca" id="pp-busca" role="search">
+      <input type="search" id="pp-termo" placeholder="Buscar produto ou marca" aria-label="Buscar produto ou marca" autocomplete="off" enterkeyhint="search">
+      <select id="pp-loja" aria-label="Loja"><option value="">Todas as lojas</option></select>
+      <select id="pp-ordem" aria-label="Ordem">
+        <option value="">Mais novas</option>
+        <option value="preco">Menor preço</option>
+        <option value="desconto">Maior desconto</option>
+      </select>
     </div>
 
-    <div class="promo-sidebar-body">
-      <section class="pf-section">
-        <h3>Categoria</h3>
-        <button type="button" class="pf-cat active" data-cat="todos"><span class="pf-label">Todos</span> <span class="pf-count">{{ site.promocoes.size }}</span></button>
-        {% for g in grupos_defs %}
-          {% assign g_parts = g | split: "#" %}
-          {% assign g_nome = g_parts[0] %}
-          {% assign g_cats = g_parts[1] | split: "~" %}
-          {% assign g_total = 0 %}
-          {% for def in g_cats %}
-            {% assign parts = def | split: "|" %}
-            {% assign cat_slug = parts[0] %}
-            {% assign cat_n = site.promocoes | where: 'categoria', cat_slug | size %}
-            {% assign g_total = g_total | plus: cat_n %}
-          {% endfor %}
-          {% if g_total > 0 %}
-          <details class="pf-group">
-            <summary><span class="pf-label">{{ g_nome }}</span> <span class="pf-count">{{ g_total }}</span></summary>
-            <div class="pf-group-body">
-              {% for def in g_cats %}
-                {% assign parts = def | split: "|" %}
-                {% assign cat_slug = parts[0] %}
-                {% assign cat_label = parts[1] %}
-                {% assign cat_n = site.promocoes | where: 'categoria', cat_slug | size %}
-                {% if cat_n > 0 %}
-                <button type="button" class="pf-cat" data-cat="{{ cat_slug }}"><span class="pf-label">{{ cat_label }}</span> <span class="pf-count">{{ cat_n }}</span></button>
-                {% endif %}
-              {% endfor %}
-            </div>
-          </details>
-          {% endif %}
-        {% endfor %}
-      </section>
-
-      <section class="pf-section" id="pf-sec-loja">
-        <h3>Loja</h3>
-        <div id="pf-lojas"></div>
-      </section>
-
-      <section class="pf-section" id="pf-sec-marca">
-        <h3>Marca</h3>
-        <div id="pf-marcas" class="pf-scroll"></div>
-      </section>
+    <div class="pp-cats" id="pp-cats">
+      <div class="pp-linha" id="pp-grupos" role="group" aria-label="Categorias"></div>
+      <div class="pp-linha pp-sub" id="pp-subs" role="group" aria-label="Tipos de produto" hidden></div>
     </div>
 
-    <div class="promo-sidebar-foot">
-      <button type="button" class="pf-clear" id="promo-clear-side">Limpar</button>
-      <button type="button" class="promo-cta" id="promo-apply">Ver <span id="promo-apply-n">0</span> produtos</button>
-    </div>
-  </aside>
+    <p class="pp-saiu" id="pp-saiu" hidden>Essa oferta já saiu do ar. Dá uma olhada nas que estão valendo agora:</p>
+    <div class="pp-total"><span id="pp-total" aria-live="polite"></span><button type="button" class="pp-limpar" id="pp-limpar" hidden>Limpar filtros</button></div>
 
-  <div class="promo-main">
-
-    <div class="promo-result-bar">
-      <span class="promo-total" id="promo-total"></span>
-      <span id="promo-chips" style="display:contents;"></span>
-    </div>
-
-    <div class="promo-grid" id="promo-grid">
-      {% assign todos_promocoes = site.promocoes | sort: 'date' | reverse %}
-      {% assign em_alta_todos = todos_promocoes | where: 'destaque', true %}
-      {% assign resto = todos_promocoes | where_exp: 'p', 'p.destaque != true' %}
-
-      {% assign em_alta_com_prioridade = em_alta_todos | where_exp: 'p', 'p.prioridade_destaque' %}
-      {% assign em_alta_sem_prioridade = em_alta_todos | where_exp: 'p', 'p.prioridade_destaque == nil' %}
-      {% assign em_alta_ordenado = em_alta_com_prioridade | sort: 'prioridade_destaque' %}
-      {% assign em_alta = em_alta_ordenado | concat: em_alta_sem_prioridade %}
-
-      {% assign produtos = em_alta | concat: resto %}
-      {% for p in produtos %}
+    <div class="pp-lista" id="pp-lista">
+      {% for p in ofertas %}
       {% comment %}
-        Loja do produto. O campo manual "Loja" do painel tem prioridade; senão tenta reconhecer pelo link.
+        Loja: o campo manual do painel tem prioridade; senão reconhece pelo link.
         tidd.ly = link encurtado da Awin, usado só pela Kabum por enquanto.
-        Se entrar outra loja via Awin, preencha o campo manual "Loja" nos produtos dela.
       {% endcomment %}
       {% assign loja = '' %}
-      {% if p.loja_manual and p.loja_manual != '' %}
-        {% assign loja = p.loja_manual %}
+      {% if p.loja_manual and p.loja_manual != '' %}{% assign loja = p.loja_manual %}
       {% elsif p.link contains 'kabum.com.br' or p.link contains 'tidd.ly' %}{% assign loja = 'Kabum' %}
       {% elsif p.link contains 'terabyteshop.com.br' %}{% assign loja = 'Terabyte' %}
       {% elsif p.link contains 'pichau.com.br' %}{% assign loja = 'Pichau' %}
       {% elsif p.link contains 'mercadolivre.com' or p.link contains 'meli.la' %}{% assign loja = 'Mercado Livre' %}
       {% elsif p.link contains 'amazon.com' or p.link contains 'amzn.to' or p.link contains 'link.amazon' %}{% assign loja = 'Amazon' %}
-      {% elsif p.link contains 'shopee.com' or p.link contains 's.shopee' %}{% assign loja = 'Shopee' %}
-      {% elsif p.link contains 'aliexpress.com' or p.link contains 's.click.aliexpress' %}{% assign loja = 'AliExpress' %}
+      {% elsif p.link contains 'shopee.com' %}{% assign loja = 'Shopee' %}
+      {% elsif p.link contains 'aliexpress.com' %}{% assign loja = 'AliExpress' %}
       {% elsif p.link contains 'nuuvem.com' %}{% assign loja = 'Nuuvem' %}
       {% endif %}
-      <div class="promo-card" data-date="{{ p.date | date: '%s' }}" data-cat="{{ p.categoria }}" data-loja="{{ loja | escape }}" data-marcas="{% if p.marcas %}{{ p.marcas | join: '|' | escape }}{% endif %}" data-name="{{ p.title | downcase | escape }}">
-        {% if p.image %}
-        <div class="promo-img-wrap">
-          <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" class="promo-card-img"{% if forloop.index > 8 %} loading="lazy"{% endif %} decoding="async">
-          {% if loja != '' %}<span class="promo-store-tag">{{ loja }}</span>{% endif %}
-        </div>
+      {% assign prep = 'na' %}
+      {% if loja == 'Mercado Livre' or loja == 'AliExpress' %}{% assign prep = 'no' %}{% endif %}
+      {% assign slug = p.title | slugify %}
+      <article class="of" id="promo-{{ slug }}" data-date="{{ p.date | date: '%s' }}" data-cat="{{ p.categoria }}" data-loja="{{ loja | escape }}" data-busca="{{ p.title | escape }} {{ p.marcas | join: ' ' | escape }} {{ loja | escape }}" data-preco="{{ p.preco_promo | escape }}" data-de="{{ p.preco_original | escape }}">
+        {% if p.image and p.image != '' %}
+        <div class="of-img"><img src="{{ p.image | relative_url }}" alt="" width="104" height="104"{% if forloop.index > 6 %} loading="lazy"{% endif %} decoding="async"></div>
+        {% else %}
+        <div class="of-img of-semfoto"><img src="{{ '/android-chrome-192x192.png' | relative_url }}" alt="" width="56" height="56" decoding="async"></div>
         {% endif %}
-        {% if p.destaque %}<span class="promo-badge">🔥 Em alta</span>{% endif %}
-        <h4 class="promo-card-title">{{ p.title }}</h4>
-        <div>
-          {% if p.preco_promo and p.preco_promo != '' %}<span class="promo-price-now">{{ p.preco_promo }}</span>{% endif %}
-          {% if p.preco_original and p.preco_original != '' %}<s class="promo-price-old">{{ p.preco_original }}</s>{% endif %}
+        <div class="of-txt">
+          <div class="of-meio">
+            <div class="of-topo">{% if loja != '' %}<span>{{ loja }}</span>{% endif %}{% if p.destaque %}<span class="of-escolha">Minha escolha</span>{% endif %}</div>
+            <h2><a href="{{ p.link }}" target="_blank" rel="noopener sponsored" data-goatcounter-click="produto-{{ slug }}"><span>{{ p.title | escape }}</span></a></h2>
+            {% if p.nota and p.nota != '' %}<p class="of-nota">{{ p.nota | escape }}</p>{% endif %}
+            {% if p.preco_promo and p.preco_promo != '' %}
+            <div class="of-preco"><strong>{{ p.preco_promo }}</strong>{% if p.preco_original and p.preco_original != '' %}<s>{{ p.preco_original }}</s>{% endif %}<span class="of-off" hidden></span></div>
+            {% if p.date %}<p class="of-visto">Preço visto em {{ p.date | date: '%d/%m/%Y' }}</p>{% endif %}
+            {% endif %}
+            {% if p.cupom and p.cupom != '' %}<button type="button" class="of-cupom" data-cupom="{{ p.cupom | escape }}" data-goatcounter-click="cupom-{{ slug }}">Copiar cupom <strong>{{ p.cupom | escape }}</strong></button>{% endif %}
+          </div>
+          <span class="of-btn" aria-hidden="true">{% if p.preco_promo == nil or p.preco_promo == '' %}Ver preço{% elsif loja == '' %}Ver oferta{% else %}Ver{% endif %}{% if loja != '' %} {{ prep }} {{ loja }}{% endif %}</span>
         </div>
-        {% if p.date %}<div class="promo-seen">Preço visto em {{ p.date | date: '%d/%m/%Y' }}</div>{% endif %}
-        {% if p.cupom and p.cupom != '' %}<button type="button" class="promo-coupon-btn" data-coupon="{{ p.cupom | escape }}" data-goatcounter-click="cupom-{{ p.title | slugify }}" aria-label="Copiar cupom {{ p.cupom | escape }}"><span>Cupom:</span> <strong>{{ p.cupom }}</strong> <span class="promo-coupon-hint">copiar</span></button>{% endif %}
-        <a href="{{ p.link }}" target="_blank" rel="noopener sponsored" data-goatcounter-click="produto-{{ p.title | slugify }}" class="promo-cta">Ver oferta</a>
-      </div>
+      </article>
       {% endfor %}
     </div>
-
-    <div class="promo-empty" id="promo-empty">
-      Nenhum produto com esses filtros.
-      <button type="button" class="pf-clear" id="promo-clear-all">Limpar filtros e busca</button>
+    <button type="button" class="pp-mais" id="pp-mais" hidden>Mostrar mais ofertas</button>
+    <div class="pp-vazio" id="pp-nada" hidden>
+      <h2>Nada com esse filtro agora</h2>
+      <p>Tenta outra categoria ou outra loja.</p>
+      <button type="button" class="pp-limpar" id="pp-limpar2">Ver todas as ofertas</button>
     </div>
+  </div>
 
+  {% comment %} Aparece quando não tem nenhuma oferta no prazo, pra quem chega pelos vídeos nunca cair numa página em branco. {% endcomment %}
+  <div class="pp-vazio" id="pp-semoferta"{% if ofertas.size > 0 %} hidden{% endif %}>
+    <h2>{{ t.promocoes_vazia_titulo }}</h2>
+    <p>{{ t.promocoes_vazia_texto }}</p>
+    <div>
+      <a href="{{ site.telegram_url }}" target="_blank" rel="noopener">Entrar no Telegram</a>
+      <a href="{{ site.youtube_url }}" target="_blank" rel="noopener">Ver o canal no YouTube</a>
+    </div>
   </div>
 </div>
 
-</div>
-
-<script>
-/* Validade das ofertas: o prazo e a opção de esconder ficam em "Textos do site > Frases e avisos" no painel. */
-(function () {
-  var DIAS = Number({{ site.data.textos.promocoes_validade_dias | default: 7 | jsonify }}) || 7;
-  var ESCONDER = {{ site.data.textos.promocoes_esconder_vencidas | default: false | jsonify }} === true;
-  var limite = Date.now() - DIAS * 24 * 60 * 60 * 1000;
-  Array.prototype.slice.call(document.querySelectorAll('#promo-grid .promo-card')).forEach(function (card) {
-    var t = Number(card.dataset.date) * 1000;
-    if (!t || t >= limite) return;
-    if (ESCONDER) { card.parentNode.removeChild(card); return; }
-    card.classList.add('promo-old');
-    var seen = card.querySelector('.promo-seen');
-    if (seen) seen.textContent = seen.textContent.replace('Preço visto em', 'Preço de') + ': pode ter mudado, confira na loja';
-  });
-})();
-</script>
 <script>
 (function () {
-  var grid = document.getElementById('promo-grid');
-  var search = document.getElementById('promo-search');
-  var sidebar = document.getElementById('promo-sidebar');
-  var overlay = document.getElementById('promo-overlay');
-  var openBtn = document.getElementById('promo-filter-open');
-  var badge = document.getElementById('promo-filter-badge');
-  var lojasBox = document.getElementById('pf-lojas');
-  var marcasBox = document.getElementById('pf-marcas');
-  var chipsBox = document.getElementById('promo-chips');
-  var totalEl = document.getElementById('promo-total');
-  var emptyEl = document.getElementById('promo-empty');
-  var applyN = document.getElementById('promo-apply-n');
-  var catBtns = Array.prototype.slice.call(sidebar.querySelectorAll('.pf-cat'));
-  var groups = Array.prototype.slice.call(sidebar.querySelectorAll('.pf-group'));
+  var DIAS = Number({{ t.promocoes_validade_dias | default: 7 | jsonify }}) || 7;
+  var ESCONDER = {{ t.promocoes_esconder_vencidas | default: false | jsonify }} === true;
+  var GRUPOS = {{ site.data.promo_categorias | jsonify }};
+  var POR_VEZ = 12;
+  var $ = function (id) { return document.getElementById(id); };
+  var lista = $('pp-lista'), termo = $('pp-termo'), selLoja = $('pp-loja'), selOrdem = $('pp-ordem');
+  var estado = { grupo: '', cat: '', loja: '', ordem: '', termo: '' }, mostrar = POR_VEZ;
 
-  function norm(s) {
-    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  // "R$ 1.499,99" -> 1499.99 (null quando não tem preço)
+  function valor(s) {
+    var m = (s || '').match(/\d[\d.]*(?:,\d{1,2})?/);
+    return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null;
   }
 
-  var cards = Array.prototype.map.call(grid.querySelectorAll('.promo-card'), function (el) {
-    return {
-      el: el,
-      cat: el.dataset.cat || '',
-      loja: el.dataset.loja || 'Outras',
-      marcas: el.dataset.marcas ? el.dataset.marcas.split('|') : [],
-      name: norm(el.dataset.name)
-    };
+  // ---------- validade: oferta velha sai (ou ganha aviso, se a chave do painel estiver desligada) ----------
+  var limite = Date.now() - DIAS * 864e5;
+  var itens = [];
+  Array.prototype.slice.call(lista.children).forEach(function (el, i) {
+    var d = Number(el.dataset.date) * 1000;
+    if (d && d < limite) {
+      if (ESCONDER) { lista.removeChild(el); return; }
+      var visto = el.querySelector('.of-visto');
+      if (visto) visto.textContent = visto.textContent.replace('Preço visto em', 'Preço de') + ': pode ter mudado, confira na loja';
+    }
+    var preco = valor(el.dataset.preco), de = valor(el.dataset.de);
+    var off = preco && de && de > preco ? Math.round((1 - preco / de) * 100) : 0;
+    if (off) { var s = el.querySelector('.of-off'); s.textContent = '-' + off + '%'; s.hidden = false; }
+    itens.push({ el: el, i: i, cat: el.dataset.cat, loja: el.dataset.loja, busca: norm(el.dataset.busca), preco: preco, off: off });
   });
 
-  var state = { cat: 'todos', lojas: new Set(), marcas: new Set(), term: '' };
+  if (!itens.length) { $('pp-area').hidden = true; $('pp-semoferta').hidden = false; return; }
 
-  // ---------- opções de Loja e Marca (montadas a partir dos próprios produtos) ----------
-  var cmp = function (a, b) { return a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }); };
-  var lojaSet = {}, marcaSet = {};
-  cards.forEach(function (c) {
-    lojaSet[c.loja] = true;
-    c.marcas.forEach(function (m) { marcaSet[m] = true; });
-  });
+  // ---------- opções ----------
+  var catGrupo = {}, nomeCat = {};
+  GRUPOS.forEach(function (g) { g.categorias.forEach(function (c) { catGrupo[c.id] = g.id; nomeCat[c.id] = c.nome; }); });
+  var lojas = {};
+  itens.forEach(function (o) { if (o.loja) lojas[o.loja] = 1; });
+  Object.keys(lojas).sort().forEach(function (l) { selLoja.add(new Option(l, l)); });
 
-  function buildOpts(box, values, set) {
-    values.forEach(function (v) {
-      var label = document.createElement('label');
-      label.className = 'pf-opt';
-      var input = document.createElement('input');
-      input.type = 'checkbox';
-      input.value = v;
-      var name = document.createElement('span');
-      name.className = 'pf-name';
-      name.textContent = v;
-      var count = document.createElement('span');
-      count.className = 'pf-count';
-      label.appendChild(input);
-      label.appendChild(name);
-      label.appendChild(count);
-      input.addEventListener('change', function () {
-        if (input.checked) set.add(v); else set.delete(v);
-        render(input);
+  function passa(o, semCat) {
+    if (estado.loja && o.loja !== estado.loja) return false;
+    if (estado.termo && !estado.termo.split(/\s+/).every(function (p) { return o.busca.indexOf(p) > -1; })) return false;
+    if (semCat) return true;
+    if (estado.cat) return o.cat === estado.cat;
+    return !estado.grupo || catGrupo[o.cat] === estado.grupo;
+  }
+
+  function chip(caixa, id, nome, n, ligado, aoTocar) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pp-chip'; b.dataset.id = id;
+    b.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+    b.textContent = nome;
+    if (n !== null) { var s = document.createElement('span'); s.textContent = n; b.appendChild(s); }
+    b.addEventListener('click', aoTocar);
+    caixa.appendChild(b);
+  }
+
+  function desenharChips() {
+    var gBox = $('pp-grupos'), sBox = $('pp-subs'), foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.id : null;
+    var gx = gBox.scrollLeft, sx = sBox.scrollLeft, temFoco = $('pp-cats').contains(document.activeElement);
+    var base = itens.filter(function (o) { return passa(o, true); }), porCat = {};
+    base.forEach(function (o) { porCat[o.cat] = (porCat[o.cat] || 0) + 1; });
+    gBox.textContent = ''; sBox.textContent = '';
+    chip(gBox, 'todas', 'Todas', null, !estado.grupo, function () { estado.grupo = estado.cat = ''; mudou(true); });
+    GRUPOS.forEach(function (g) {
+      var n = g.categorias.reduce(function (s, c) { return s + (porCat[c.id] || 0); }, 0);
+      if (!n && estado.grupo !== g.id) return;
+      chip(gBox, g.id, g.nome, n, estado.grupo === g.id, function () {
+        estado.grupo = estado.grupo === g.id ? '' : g.id; estado.cat = ''; mudou(true);
       });
-      box.appendChild(label);
     });
-  }
-  buildOpts(lojasBox, Object.keys(lojaSet).sort(cmp), state.lojas);
-  buildOpts(marcasBox, Object.keys(marcaSet).sort(cmp), state.marcas);
-
-  var lojaOpts = Array.prototype.slice.call(lojasBox.querySelectorAll('.pf-opt'));
-  var marcaOpts = Array.prototype.slice.call(marcasBox.querySelectorAll('.pf-opt'));
-
-  // ---------- filtros ----------
-  function pruneInvalid() {
-    // ao trocar de categoria, tira loja/marca marcada que não existe nela
-    var inCat = function (c) { return state.cat === 'todos' || c.cat === state.cat; };
-    Array.from(state.marcas).forEach(function (m) {
-      if (!cards.some(function (c) { return inCat(c) && c.marcas.indexOf(m) > -1; })) state.marcas.delete(m);
+    var g = GRUPOS.filter(function (x) { return x.id === estado.grupo; })[0];
+    var cats = g ? g.categorias.filter(function (c) { return porCat[c.id] || estado.cat === c.id; }) : [];
+    sBox.hidden = cats.length < 2 && !estado.cat;
+    cats.forEach(function (c) {
+      chip(sBox, c.id, c.nome, porCat[c.id] || 0, estado.cat === c.id, function () { estado.cat = estado.cat === c.id ? '' : c.id; mudou(true); });
     });
-    Array.from(state.lojas).forEach(function (l) {
-      if (!cards.some(function (c) { return inCat(c) && c.loja === l; })) state.lojas.delete(l);
+    gBox.scrollLeft = gx; sBox.scrollLeft = sx;
+    if (temFoco && foco) { var b = $('pp-cats').querySelector('[data-id="' + foco + '"]'); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  function desenhar() {
+    var ok = itens.filter(function (o) { return passa(o); });
+    ok.sort(function (a, b) {
+      if (estado.ordem === 'preco') return (a.preco === null) - (b.preco === null) || a.preco - b.preco || a.i - b.i;
+      if (estado.ordem === 'desconto') return b.off - a.off || a.i - b.i;
+      return a.i - b.i;
     });
+    itens.forEach(function (o) { o.el.hidden = true; });
+    ok.forEach(function (o, i) { o.el.hidden = i >= mostrar; lista.appendChild(o.el); });
+    var filtrando = !!(estado.grupo || estado.loja || estado.termo);
+    $('pp-total').textContent = ok.length + (ok.length === 1 ? ' oferta' : ' ofertas');
+    $('pp-limpar').hidden = !filtrando;
+    $('pp-nada').hidden = ok.length > 0;
+    $('pp-mais').hidden = ok.length <= mostrar;
+    desenharChips();
   }
 
-  function clearFilters() {
-    state.cat = 'todos';
-    state.lojas.clear();
-    state.marcas.clear();
-    render();
-  }
-  function clearAll() {
-    search.value = '';
-    state.term = '';
-    clearFilters();
+  function mudou(irPraLista) {
+    mostrar = POR_VEZ;
+    $('pp-saiu').hidden = true;
+    desenhar(); gravarUrl();
+    // tocou numa categoria no meio da lista: volta pro começo dela, sem pulo quando já está lá
+    var y = $('pp-busca').getBoundingClientRect().bottom + window.scrollY - topo();
+    if (irPraLista && window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
   }
 
-  // O site usa rolagem suave (scroll-behavior: smooth); aqui precisa ser instantâneo, senão a tela 'escorrega'.
-  function scrollNow(y) { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
-
-  // ---------- trava de altura ----------
-  // Se a quantidade de produtos cai, a página encolheria e o navegador te empurraria pra cima
-  // (e a coluna fixa se reencaixaria). Então, enquanto você mexe nos filtros, a altura da área
-  // fica TRAVADA no que era. Ela solta sozinha assim que você chega na parte dos resultados.
-  var layoutEl = document.querySelector('.promo-layout');
-  var mainEl = document.querySelector('.promo-main');
-  var jumpBtn = document.getElementById('promo-jump');
-  var jumpLabel = document.getElementById('promo-jump-label');
-  var locked = false, lastShown = 0, lastActive = false;
-
-  function mainTopAbs() { return mainEl.getBoundingClientRect().top + (window.scrollY || 0); }
-  function layoutTopAbs() { return layoutEl.getBoundingClientRect().top + (window.scrollY || 0); }
-  function naturalHeight() { return Math.max(mainEl.offsetHeight, sidebar.offsetHeight, window.innerHeight - 106); }
-  function lock(h) { layoutEl.style.minHeight = h + 'px'; locked = true; }
-  function unlock() { layoutEl.style.minHeight = ''; locked = false; }
-  function maybeUnlock() {
-    if (!locked) return;
-    // dá pra soltar sem a página se mexer quando a tela inteira já está dentro da área natural
-    if ((window.scrollY || 0) + window.innerHeight <= layoutTopAbs() + naturalHeight()) unlock();
-  }
-  // Botão flutuante: aparece sempre que a pessoa está mais de ~400px abaixo do começo da lista de produtos
-  // (logo após filtrar OU depois de descer a lista). Some sozinho quando ela volta pro começo.
-  function updateJump() {
-    var show = (window.scrollY || 0) > mainTopAbs() + 400;
-    jumpBtn.style.display = show ? 'inline-flex' : 'none';
-    if (show) {
-      jumpLabel.textContent = (lastActive && lastShown > 0)
-        ? 'Ver ' + lastShown + (lastShown === 1 ? ' produto' : ' produtos')
-        : 'Voltar ao topo';
-    }
-  }
-  function showResults() {
-    unlock();
-    var target = Math.max(0, mainTopAbs() - 110);
-    if ((window.scrollY || 0) > target) scrollNow(target);
-    updateJump();
-  }
-
-  // Quem rola dentro dos filtros: a coluna (PC) ou o corpo do painel (celular)
-  var sideBody = sidebar.querySelector('.promo-sidebar-body');
-  function scroller() { return window.innerWidth <= 900 ? sideBody : sidebar; }
-
-  function render(anchor) {
-    var prevY = window.scrollY || window.pageYOffset || 0;
-    var box = scroller();
-    var prevScroll = box.scrollTop;
-    var anchorTop = (anchor && anchor.offsetParent !== null) ? anchor.getBoundingClientRect().top : null;
-    lock(layoutEl.getBoundingClientRect().height);   // trava a altura antes de mexer nos produtos
-
-    var catCounts = {}, lojaCounts = {}, marcaCounts = {};      // contagens "ao vivo" (com todos os filtros)
-    var baseCat = {}, baseLoja = {}, baseMarca = {};            // contagens "base" (só categoria + busca) -> decidem quem aparece
-    var shown = 0, totalForCats = 0, baseTotal = 0;
-
-    cards.forEach(function (c) {
-      var okCat = state.cat === 'todos' || c.cat === state.cat;
-      var okLoja = !state.lojas.size || state.lojas.has(c.loja);
-      var okMarca = !state.marcas.size || c.marcas.some(function (m) { return state.marcas.has(m); });
-      var okTerm = !state.term || c.name.indexOf(state.term) > -1;
-
-      var visible = okCat && okLoja && okMarca && okTerm;
-      c.el.style.display = visible ? '' : 'none';
-      if (visible) shown++;
-
-      // contagem de cada faceta ignora o próprio filtro dela
-      if (okLoja && okMarca && okTerm) { totalForCats++; catCounts[c.cat] = (catCounts[c.cat] || 0) + 1; }
-      if (okCat && okMarca && okTerm) lojaCounts[c.loja] = (lojaCounts[c.loja] || 0) + 1;
-      if (okCat && okLoja && okTerm) c.marcas.forEach(function (m) { marcaCounts[m] = (marcaCounts[m] || 0) + 1; });
-
-      // base: quem aparece na lista. Só muda ao trocar categoria ou buscar, NUNCA ao marcar loja/marca,
-      // então a lista não encolhe nem cresce debaixo do seu dedo.
-      if (okTerm) { baseTotal++; baseCat[c.cat] = (baseCat[c.cat] || 0) + 1; }
-      if (okCat && okTerm) {
-        baseLoja[c.loja] = (baseLoja[c.loja] || 0) + 1;
-        c.marcas.forEach(function (m) { baseMarca[m] = (baseMarca[m] || 0) + 1; });
-      }
-    });
-
-    // categorias
-    catBtns.forEach(function (b) {
-      var cat = b.dataset.cat;
-      var n = cat === 'todos' ? totalForCats : (catCounts[cat] || 0);
-      var base = cat === 'todos' ? baseTotal : (baseCat[cat] || 0);
-      var active = state.cat === cat;
-      b.classList.toggle('active', active);
-      b.querySelector('.pf-count').textContent = n;
-      b.style.display = (cat === 'todos' || base > 0 || active) ? '' : 'none';
-      b.classList.toggle('pf-zero', cat !== 'todos' && n === 0 && !active);
-    });
-    groups.forEach(function (g) {
-      var sum = 0, baseSum = 0, hasActive = false;
-      g.querySelectorAll('.pf-cat').forEach(function (b) {
-        sum += catCounts[b.dataset.cat] || 0;
-        baseSum += baseCat[b.dataset.cat] || 0;
-        if (b.classList.contains('active')) hasActive = true;
-      });
-      g.querySelector('summary .pf-count').textContent = sum;
-      g.style.display = (baseSum > 0 || hasActive) ? '' : 'none';
-      g.classList.toggle('pf-zero', sum === 0 && !hasActive);
-      if (hasActive) g.open = true;
-    });
-
-    // loja e marca
-    function paintOpts(opts, live, base, set, section) {
-      var any = false;
-      opts.forEach(function (label) {
-        var input = label.querySelector('input');
-        var v = input.value;
-        var n = live[v] || 0;
-        var on = set.has(v);
-        input.checked = on;
-        label.querySelector('.pf-count').textContent = n;
-        var zero = n === 0 && !on;
-        label.classList.toggle('pf-zero', zero);
-        input.disabled = zero;
-        var show = (base[v] || 0) > 0 || on;
-        label.style.display = show ? '' : 'none';
-        if (show) any = true;
-      });
-      section.style.display = any ? '' : 'none';
-    }
-    paintOpts(lojaOpts, lojaCounts, baseLoja, state.lojas, document.getElementById('pf-sec-loja'));
-    paintOpts(marcaOpts, marcaCounts, baseMarca, state.marcas, document.getElementById('pf-sec-marca'));
-
-    // resumo, chips e estado vazio
-    var nAtivos = (state.cat !== 'todos' ? 1 : 0) + state.lojas.size + state.marcas.size;
-    totalEl.textContent = shown + (shown === 1 ? ' produto' : ' produtos');
-    applyN.textContent = shown;
-    emptyEl.style.display = shown === 0 ? 'block' : 'none';
-    badge.textContent = nAtivos;
-    badge.style.display = nAtivos ? '' : 'none';
-
-    chipsBox.textContent = '';
-    function chip(text, onRemove) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pf-chip';
-      b.textContent = text + ' ✕';
-      b.setAttribute('aria-label', 'Remover filtro ' + text);
-      b.addEventListener('click', onRemove);
-      chipsBox.appendChild(b);
-    }
-    if (state.cat !== 'todos') {
-      var cb = catBtns.filter(function (b) { return b.dataset.cat === state.cat; })[0];
-      chip(cb ? cb.querySelector('.pf-label').textContent : state.cat, function () { state.cat = 'todos'; render(); });
-    }
-    state.lojas.forEach(function (l) { chip(l, function () { state.lojas.delete(l); render(); }); });
-    state.marcas.forEach(function (m) { chip(m, function () { state.marcas.delete(m); render(); }); });
-    if (nAtivos) {
-      var limpar = document.createElement('button');
-      limpar.type = 'button';
-      limpar.className = 'pf-clear';
-      limpar.textContent = 'Limpar filtros';
-      limpar.addEventListener('click', clearFilters);
-      chipsBox.appendChild(limpar);
-    }
-
-    writeUrl();
-
-    // 1) Dentro da coluna: o item que você clicou fica EXATAMENTE onde estava.
-    //    (se algo acima dele mudou de altura, a rolagem da coluna compensa)
-    if (anchorTop !== null && anchor.offsetParent !== null) {
-      var delta = anchor.getBoundingClientRect().top - anchorTop;
-      if (Math.abs(delta) > 0.5) box.scrollTop = box.scrollTop + delta;
-    } else {
-      box.scrollTop = prevScroll;
-    }
-
-    // 2) Página: devolve a posição de antes (com a altura travada, ela nem chega a sair do lugar).
-    //    Plano B: se mesmo assim não der pra ficar ali, leva pro começo dos resultados.
-    if (prevY > 0) {
-      var maxY = document.documentElement.scrollHeight - window.innerHeight;
-      if (prevY > maxY) {
-        var gridTop = grid.getBoundingClientRect().top + (window.scrollY || 0) - 110;
-        scrollNow(Math.max(0, Math.min(gridTop, Math.max(0, maxY))));
-      } else if ((window.scrollY || 0) !== prevY) {
-        scrollNow(prevY);
-      }
-    }
-
-    lastShown = shown;
-    lastActive = nAtivos > 0 || !!state.term;
-    maybeUnlock();
-    updateJump();
-  }
-
-  // ---------- link compartilhável: ?cat=placas-de-video&loja=Kabum&marca=NVIDIA,Palit ----------
-  function writeUrl() {
+  // ---------- link que dá pra compartilhar: ?cat=monitores&loja=Kabum&q=lg ou #promo-nome-da-oferta ----------
+  function gravarUrl() {
     try {
       var q = new URLSearchParams();
-      if (state.cat !== 'todos') q.set('cat', state.cat);
-      if (state.lojas.size) q.set('loja', Array.from(state.lojas).join(','));
-      if (state.marcas.size) q.set('marca', Array.from(state.marcas).join(','));
-      if (search.value.trim()) q.set('q', search.value.trim());
-      var qs = q.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+      if (estado.cat || estado.grupo) q.set('cat', estado.cat || estado.grupo);
+      if (estado.loja) q.set('loja', estado.loja);
+      if (termo.value.trim()) q.set('q', termo.value.trim());
+      history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : ''));
     } catch (e) {}
   }
-  function readUrl() {
-    try {
-      var q = new URLSearchParams(location.search);
-      var cat = q.get('cat');
-      if (cat && catBtns.some(function (b) { return b.dataset.cat === cat; })) state.cat = cat;
-      (q.get('loja') || '').split(',').forEach(function (v) { if (v && lojaSet[v]) state.lojas.add(v); });
-      (q.get('marca') || '').split(',').forEach(function (v) { if (v && marcaSet[v]) state.marcas.add(v); });
-      if (q.get('q')) { search.value = q.get('q'); state.term = norm(q.get('q').trim()); }
-    } catch (e) {}
+  function lerUrl() {
+    var q = new URLSearchParams(location.search), c = q.get('cat');
+    if (c && catGrupo[c]) { estado.cat = c; estado.grupo = catGrupo[c]; }
+    else if (c && GRUPOS.some(function (g) { return g.id === c; })) estado.grupo = c;
+    if (lojas[q.get('loja')]) estado.loja = selLoja.value = q.get('loja');
+    if (q.get('q')) { termo.value = q.get('q'); estado.termo = norm(q.get('q').trim()); }
+  }
+  function irPraOferta() {
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (h.indexOf('promo-') !== 0) return;
+    var o = itens.filter(function (x) { return x.el.id === h; })[0];
+    if (!o) { $('pp-saiu').hidden = false; return; }
+    itens.forEach(function (x) { x.el.classList.remove('of-alvo'); });
+    limparEstado();
+    o.el.classList.add('of-alvo');
+    lista.insertBefore(o.el, lista.firstChild); o.el.hidden = false; // sobe a oferta do link pro começo
+    o.el.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
-  // ---------- eventos ----------
-  catBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var cat = b.dataset.cat;
-      state.cat = (state.cat === cat) ? 'todos' : cat;
-      pruneInvalid();
-      render(b);
-    });
-  });
-  search.addEventListener('input', function () {
-    state.term = norm(search.value.trim());
-    render();
-  });
-  document.getElementById('promo-clear-side').addEventListener('click', clearFilters);
-  document.getElementById('promo-clear-all').addEventListener('click', clearAll);
-
-  // ---------- painel no celular ----------
-  function openPanel() {
-    sidebar.classList.add('open');
-    overlay.classList.add('show');
-    document.body.classList.add('promo-lock');
-    openBtn.setAttribute('aria-expanded', 'true');
+  function limparEstado() {
+    estado = { grupo: '', cat: '', loja: '', ordem: selOrdem.value, termo: '' };
+    termo.value = ''; selLoja.value = ''; mostrar = POR_VEZ; desenhar();
   }
-  function closePanel() {
-    var estavaAberto = sidebar.classList.contains('open');
-    sidebar.classList.remove('open');
-    overlay.classList.remove('show');
-    document.body.classList.remove('promo-lock');
-    openBtn.setAttribute('aria-expanded', 'false');
-    if (estavaAberto) showResults();   // no celular: ao fechar o painel, mostra os resultados
-  }
-  openBtn.addEventListener('click', openPanel);
-  overlay.addEventListener('click', closePanel);
-  document.getElementById('promo-sidebar-close').addEventListener('click', closePanel);
-  document.getElementById('promo-apply').addEventListener('click', closePanel);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 900) closePanel(); });
+  function limpar() { limparEstado(); $('pp-saiu').hidden = true; gravarUrl(); }
 
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; maybeUnlock(); updateJump(); });
-  }, { passive: true });
-  window.addEventListener('resize', function () { maybeUnlock(); updateJump(); });
-  jumpBtn.addEventListener('click', function () {
-    window.scrollTo({ top: Math.max(0, mainTopAbs() - 110), left: 0, behavior: 'smooth' });
-  });
-
-  readUrl();
-  render();
-
-  // ---------- clique no cupom = copia o código ----------
-  grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.promo-coupon-btn');
-    if (!btn) return;
-    var code = btn.dataset.coupon;
-    var hint = btn.querySelector('.promo-coupon-hint');
-    function feito() {
-      btn.classList.add('copied');
-      hint.textContent = 'copiado!';
-      setTimeout(function () { btn.classList.remove('copied'); hint.textContent = 'copiar'; }, 1800);
+  // ---------- cupom ----------
+  lista.addEventListener('click', function (e) {
+    var b = e.target.closest('.of-cupom');
+    if (!b) return;
+    function ok() {
+      var antes = b.innerHTML;
+      if (b.classList.contains('copiado')) return;
+      b.classList.add('copiado'); b.textContent = 'Cupom copiado! Agora é só colar na loja';
+      setTimeout(function () { b.classList.remove('copiado'); b.innerHTML = antes; }, 2500);
     }
     function planoB() {
-      var t = document.createElement('textarea');
-      t.value = code;
-      t.style.position = 'fixed';
-      t.style.opacity = '0';
-      document.body.appendChild(t);
-      t.select();
-      try { if (document.execCommand('copy')) feito(); } catch (err) {}
-      document.body.removeChild(t);
+      var c = document.createElement('textarea');
+      c.value = b.dataset.cupom; c.style.position = 'fixed'; c.style.opacity = '0';
+      document.body.appendChild(c); c.select();
+      try { if (document.execCommand('copy')) ok(); } catch (err) {}
+      document.body.removeChild(c);
     }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(code).then(feito, planoB);
-    } else {
-      planoB();
-    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.cupom).then(ok, planoB); else planoB();
   });
+
+  // ---------- eventos ----------
+  var espera;
+  termo.addEventListener('input', function () {
+    clearTimeout(espera);
+    espera = setTimeout(function () { estado.termo = norm(termo.value.trim()); mudou(false); }, 120);
+  });
+  selLoja.addEventListener('change', function () { estado.loja = selLoja.value; mudou(false); });
+  selOrdem.addEventListener('change', function () { estado.ordem = selOrdem.value; mudou(false); });
+  $('pp-limpar').addEventListener('click', limpar);
+  $('pp-limpar2').addEventListener('click', limpar);
+  $('pp-mais').addEventListener('click', function () {
+    var antes = mostrar; mostrar += POR_VEZ; desenhar();
+    var prox = Array.prototype.filter.call(lista.children, function (x) { return !x.hidden; })[antes];
+    if (prox) prox.querySelector('a').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', irPraOferta);
+
+  // Altura do topo fixo do site, pra barra de categorias encostar embaixo dele
+  function topo() {
+    var h = document.querySelector('header.site-head');
+    return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0;
+  }
+  function medir() { $('pp').style.setProperty('--pp-topo', topo() + 'px'); }
+  window.addEventListener('resize', medir);
+
+  medir(); lerUrl(); desenhar(); irPraOferta();
 })();
 </script>

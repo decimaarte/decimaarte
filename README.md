@@ -9,13 +9,15 @@ Site estático em Jekyll, hospedado no GitHub Pages, domínio próprio: **decima
 - ✅ Newsletter configurada (Beehiiv), com botão no header e CTA ao fim de cada matéria
 - ✅ Comentários via Supabase (login Google). O texto dos comentários é mostrado só como texto, nunca como HTML.
 - ✅ Rascunhos: campo "Publicar no site?" nas matérias e promoções. Desligado = `published: false`, fica só no painel.
-- ✅ Ofertas com validade: o card mostra "Preço visto em"; o prazo fica em Textos do site > Frases e avisos.
+- ✅ Ofertas com validade: o card mostra "Preço visto em" e a oferta sai da página depois do prazo (Textos do site > Frases e avisos). Sem oferta no prazo, a página mostra um recado com Telegram e YouTube.
 - ✅ Página do autor em `/autor/deivisson-freitas/` e dados de notícia (NewsArticle) em `_includes/schema-materia.html`.
 
 ## Estrutura do projeto
 
 - `_posts/` — matérias do site (notícias, curiosidades dev, gameplays)
-- `_promocoes/` — produtos em promoção/afiliado
+- `_promocoes/` — produtos em promoção/afiliado (a pasta precisa existir, mesmo vazia: os robôs usam)
+- `_arquivo/promocoes-ate-2026-10/` — cópia das 151 ofertas antigas; fica fora do site
+- `_data/promo_categorias.yml` — botões de categoria da página Promoções
 - `_data/textos.yml` — textos institucionais reutilizáveis (avisos, introduções, textos de card)
 - `_layouts/` — templates (default, post, home, page, category, tag)
 - `_includes/` — componentes reutilizáveis (header, footer)
