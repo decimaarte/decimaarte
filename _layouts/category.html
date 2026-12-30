@@ -15,4 +15,4 @@ layout: default
     <p style="color: var(--text-muted); font-size: 15px;">Ainda não tem matéria publicada aqui — as primeiras chegam em breve.</p>
   {% endif %}
 </main>
-<script src="{{ '/assets/js/load-more.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/load-more.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
