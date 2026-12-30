@@ -1,0 +1,29 @@
+name: Teste dos robôs (temporário)
+on:
+  push:
+    branches: [teste-robos]
+permissions:
+  actions: write
+  contents: write
+  issues: read
+  pages: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vigia
+        run: python3 .github/scripts/vigia_robos.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RAMO: ${{ github.ref_name }}
+          TESTAR_SINAL: sim
+      - name: Diagnóstico da publicação
+        if: always()
+        run: |
+          echo "PAGES_TOKEN existe: ${{ secrets.PAGES_TOKEN != '' }}"
+          gh api "repos/${{ github.repository }}/pages/builds?per_page=1" --jq '.[0].status' || true
+        env:
+          GH_TOKEN: ${{ github.token }}
