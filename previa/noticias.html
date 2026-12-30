@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  
+  <meta name="theme-color" content="#8846C4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/assets/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/previa/style.css">
+  <link rel="alternate" type="application/rss+xml" title="Décima Arte" href="/feed.xml">
+</head>
+<body>
+  <script>
+    // roda antes do resto pra evitar "flash" do tema errado
+    if (/t=dark/.test(location.search)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+
+  <header class="site-head" id="site-head">
+  <div class="head-inner">
+    <a href="/" class="logo-lockup">
+      <div class="logo-badge" style="background:transparent; border:none;">
+        <img src="/previa/logo.png" alt="" width="38" height="38" style="width:38px; height:38px;">
+      </div>
+      <span class="logo-word">DÉCIMA ARTE</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu principal">
+      
+<a href="/noticias/" class="active" aria-current="page">Notícias</a>
+
+<a href="/promocoes/">Promoções</a>
+
+<a href="/sobre/">Sobre</a>
+
+    </nav>
+    <div class="head-actions">
+      <a href="/apoie/" class="link-apoie">♥ Apoie</a>
+      <div class="search-box" id="caixa-busca" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="site-search-input" placeholder="Buscar no site" aria-label="Buscar no site" autocomplete="off" enterkeyhint="search">
+        <div id="site-search-results"></div>
+      </div>
+      <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a href="https://newsletter.decimaarte.com.br" target="_blank" rel="noopener" class="btn-news">Newsletter</a>
+      <a href="https://www.youtube.com/@decima10arte?sub_confirmation=1" target="_blank" rel="noopener" class="btn-sub">Inscreva-se</a>
+    </div>
+    <div class="head-cel">
+      <button type="button" id="btn-busca" aria-label="Buscar no site" aria-expanded="false" aria-controls="caixa-busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button type="button" id="btn-menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-cel">
+        <svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="menu-cel" id="menu-cel" hidden>
+    <nav class="menu-cel-nav" aria-label="Menu">
+      
+<a href="/noticias/" class="active" aria-current="page">Notícias</a>
+
+<a href="/promocoes/">Promoções</a>
+
+<a href="/sobre/">Sobre</a>
+
+      <a href="/apoie/">Apoie o projeto <span aria-hidden="true" style="color:var(--pink-accent);">♥</span></a>
+    </nav>
+    
+    <p class="menu-cel-rotulo">Assuntos</p>
+    <div class="menu-cel-assuntos">
+<a href="/categoria/lancamentos/">Lançamentos</a>
+
+<a href="/categoria/pc/">PC</a>
+
+<a href="/categoria/xbox/">Xbox</a>
+
+<a href="/categoria/indie/">Indie</a>
+
+<a href="/categoria/game-design/">Game Design</a>
+</div>
+    
+    <div class="menu-cel-acoes">
+      <a href="https://www.youtube.com/@decima10arte?sub_confirmation=1" target="_blank" rel="noopener" class="btn-sub">Inscreva-se</a>
+      <a href="https://newsletter.decimaarte.com.br" target="_blank" rel="noopener" class="btn-news">Newsletter</a>
+    </div>
+    <button type="button" class="menu-cel-tema" onclick="toggleTheme()"><span class="so-claro">Mudar pro tema escuro</span><span class="so-escuro">Mudar pro tema claro</span></button>
+  </div>
+  
+</header>
+
+
+<div class="cat-strip">
+  <nav class="wrap" aria-label="Assuntos">
+    
+<a href="/categoria/lancamentos/">Lançamentos</a>
+
+<a href="/categoria/pc/">PC</a>
+
+<a href="/categoria/xbox/">Xbox</a>
+
+<a href="/categoria/indie/">Indie</a>
+
+<a href="/categoria/game-design/">Game Design</a>
+
+  </nav>
+</div>
+
+
+<script src="/previa/search.js"></script>
+<script src="/previa/menu.js"></script>
+
+
+  <main class="wrap" style="padding: 40px 24px 60px;">
+  <h1 style="font-family: var(--font-display); font-weight:400; font-size: clamp(26px,4vw,36px); margin: 0 0 24px;">Notícias</h1>
+
+  
+  
+    <div class="article-grid js-load-more-grid">
+      
+      <a href="/noticias/silver-pines-sai-amanha-horror-com-cara-de-twin-peaks-e-metroidvania-ja-tem-nota-91-no-metacritic/" class="card">
+  <img class="card-img" src="/assets/img/uploads/photo_2026-10-07_13-38-45.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Silver Pines sai amanhã: horror com cara de Twin Peaks e Metroidvania já tem nota 91 no Metacritic</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/morre-diogo-moraes-fundador-da-betagames-e-criador-de-171-o-gta-brasileiro/" class="card">
+  <img class="card-img" src="/assets/img/uploads/capsule_616x353.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Morre Diogo Moraes, fundador da Betagames e criador de 171, o "GTA brasileiro"</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/gta-6-furacoes-mais-de-170-animais-e-mapa-duas-vezes-maior-que-o-de-gta-5/" class="card">
+  <img class="card-img" src="/assets/img/uploads/photo_2026-10-07_04-53-39.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>GTA 6: furacões, mais de 170 animais e mapa duas vezes maior que o de GTA 5</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/witcher-3-remastered-recorde-na-steam-reviews-negativas-e-o-que-a-cdpr-ja-corrigiu/" class="card">
+  <img class="card-img" src="/assets/img/uploads/photo_2026-10-07_04-39-27.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Witcher 3 Remastered: recorde na Steam, reviews negativas e o que a CDPR já corrigiu</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/brasil-game-show-2026-datas-ingressos-e-o-que-da-pra-jogar/" class="card">
+  <img class="card-img" src="/assets/img/uploads/photo_2026-10-07_04-15-46.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Brasil Game Show 2026: datas, ingressos e o que dá pra jogar</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/microsoft-vai-fechar-a-ninja-theory-estudio-de-hellblade/" class="card">
+  <img class="card-img" src="/assets/img/uploads/Saga-6e7883abba45ec557821.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Ninja Theory, estúdio de Hellblade, começa a demitir: entenda a linha do tempo até o fechamento proposto</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+      <a href="/noticias/gears-of-war-e-day-preco-game-pass-pc-e-o-que-a-critica-disse/" class="card">
+  <img class="card-img" src="/assets/img/uploads/Gears_EDay_Hero-936e74aca9ed71732e70.jpg" alt="" loading="lazy" decoding="async">
+  <div class="card-body">
+    <span class="card-cat">Notícias</span>
+    <h3>Gears of War: E-Day: preço, Game Pass, PC e o que a crítica disse</h3>
+    <div class="card-meta"><span>Deivisson Freitas</span> · <span>07/10/2026</span></div>
+  </div>
+</a>
+
+      
+    </div>
+  
+</main>
+<script src="/previa/load-more.js"></script>
+
+
+  <footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-lockup" style="margin-bottom:12px;">
+          <div class="logo-badge" style="background:transparent; border:none;">
+        <img src="/previa/logo.png" alt="Décima Arte" style="width:100%; height:100%; object-fit:contain;">
+      </div>
+          <span class="logo-word">DÉCIMA ARTE</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); max-width:340px;">Notícias, curiosidades de desenvolvimento do mundo dos games e muito mais!</p>
+      </div>
+      <div>
+        <h5>Navegue</h5>
+        <ul>
+          
+            <li><a href="/noticias/">Notícias</a></li>
+          
+            <li><a href="/promocoes/">Promoções</a></li>
+          
+            <li><a href="/sobre/">Sobre</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px;">As notícias mais quentes, direto no seu e-mail. Você pode cancelar a inscrição da newsletter a qualquer momento.</p>
+        <a href="https://decimaarte.beehiiv.com/subscribe" target="_blank" rel="noopener" class="btn-sub" style="display:inline-block;">Assinar newsletter</a>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="mailto:contato@decimaarte.com.br">contato@decimaarte.com.br</a></li>
+          <li><a href="https://www.youtube.com/@decima10arte?sub_confirmation=1" target="_blank" rel="noopener">Canal no YouTube</a></li>
+          <li><a href="/autor/deivisson-freitas/">Sobre o autor</a></li>
+          <li><a href="/apoie/">Apoie o projeto</a></li>
+          <li><a href="/feedback/">Deixe seu feedback</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Décima Arte. Todos os direitos reservados. · <a href="/privacidade/" style="color:inherit;">Privacidade</a></span>
+      <span>decimaarte.com.br</span>
+    </div>
+  </div>
+</footer>
+
+
+  <div id="cookie-banner" class="cookie-banner" style="display:none;">
+    <p>Usamos cookies pra melhorar sua experiência e medir desempenho de conteúdo. <a href="/privacidade/">Saiba mais</a>.</p>
+    <button onclick="aceitarCookies()">Entendi</button>
+  </div>
+  <script>
+    if (false) {
+      document.getElementById('cookie-banner').style.display = 'flex';
+    }
+    function aceitarCookies() {
+      localStorage.setItem('decima-cookies-ok', '1');
+      document.getElementById('cookie-banner').style.display = 'none';
+    }
+  </script>
+
+  <script src="/previa/theme.js"></script>
+
+  
+</body>
+</html>
