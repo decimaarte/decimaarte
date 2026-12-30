@@ -15,14 +15,18 @@ plugins:
   - jekyll-seo-tag
   - jekyll-redirect-from
 
-# Menu principal — "Guias" fica pronto no código mas oculto até ter o 1º guia publicado
+# Menu principal — item com "categoria" só aparece quando já existe matéria nela (aparece sozinho na primeira).
+# "Guias" fica pronto no código mas oculto até ter o 1º guia publicado
 nav:
   - title: Notícias
     url: /noticias/
+    categoria: noticias
   - title: Curiosidades Dev
     url: /curiosidades-dev/
+    categoria: curiosidades-dev
   - title: Gameplays
     url: /gameplays/
+    categoria: gameplays
   - title: Promoções
     url: /promocoes/
   - title: Sobre
@@ -59,6 +63,9 @@ defaults:
 autor:
   nome: Deivisson Freitas
   url: /autor/deivisson-freitas/
+
+# Tempo de leitura das matérias: palavras do texto ÷ este número (média de leitura de um adulto)
+leitura_palavras_por_minuto: 200
 
 exclude:
   - README.md

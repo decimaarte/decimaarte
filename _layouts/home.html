@@ -35,9 +35,7 @@ layout: default
   .hero-carousel .tag-pill { margin-bottom: 10px; }
 
   @media (max-width: 640px) {
-    .hero-nav { width: 34px; height: 34px; font-size: 20px; }
-    .hero-prev { left: 8px; }
-    .hero-next { right: 8px; }
+    .hero-nav { display: none; } /* no celular troca com o dedo ou pelas bolinhas; a seta cobria a etiqueta */
     .hero-pause { top: 8px; right: 8px; width: 30px; height: 30px; }
     .hero-carousel .hero-img { height: 270px; }
     .hero-carousel .hero-copy { padding: 14px 16px 26px; }
@@ -73,7 +71,7 @@ layout: default
         <a href="{{ featured.url | relative_url }}" class="hero hero-slide{% if forloop.first %} is-active{% endif %}">
           <img class="hero-img" src="{{ featured.image | default: '/assets/img/placeholder-hero.jpg' | relative_url }}" alt="{{ featured.title }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
           <div class="hero-copy">
-            <span class="tag-pill">{{ featured.categories | first }}</span>
+            {% assign f_cat = featured.categories | first %}<span class="tag-pill">{{ site.data.assuntos[f_cat].nome | default: f_cat }}</span>
             {% if forloop.first %}<h1>{{ featured.title }}</h1>{% else %}<h2 class="hero-title">{{ featured.title }}</h2>{% endif %}
             <p>{{ featured.excerpt | strip_html | truncate: 140 }}</p>
           </div>
@@ -102,20 +100,15 @@ layout: default
       {% assign noticias_destaque = noticias_destaque_ordenado | concat: noticias_destaque_sem_prio %}
       {% assign noticias = noticias_destaque | concat: noticias_resto %}
       {% for post in noticias limit:6 %}
-      <a href="{{ post.url | relative_url }}" class="card">
-        <img class="card-img" src="{{ post.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="{{ post.title }}">
-        <div class="card-body">
-          <span class="card-cat">{{ post.categories | first }}</span>
-          <h3>{{ post.title }}</h3>
-          <div class="card-meta"><span>{{ post.author | default: "Redação" }}</span> · <span>{{ post.date | date: "%d/%m" }}</span></div>
-        </div>
-      </a>
+      {% include card.html post=post %}
       {% endfor %}
     </div>
 
+    {% assign curio_raw = site.categories["curiosidades-dev"] %}
+    {% if curio_raw and curio_raw.size > 0 %}
     <h2 class="section-title">Curiosidades de desenvolvimento <a href="{{ '/curiosidades-dev/' | relative_url }}" class="see-all">Ver todas →</a></h2>
     <div class="article-grid">
-      {% assign curio_all = site.categories["curiosidades-dev"] | default: posts | sort: 'date' | reverse %}
+      {% assign curio_all = curio_raw | sort: 'date' | reverse %}
       {% assign curio_destaque_todos = curio_all | where: 'destaque_home', true %}
       {% assign curio_resto = curio_all | where_exp: 'p', 'p.destaque_home != true' %}
       {% assign curio_destaque_com_prio = curio_destaque_todos | where_exp: 'p', 'p.prioridade_home' %}
@@ -124,16 +117,10 @@ layout: default
       {% assign curio_destaque = curio_destaque_ordenado | concat: curio_destaque_sem_prio %}
       {% assign curiosidades = curio_destaque | concat: curio_resto %}
       {% for post in curiosidades limit:6 %}
-      <a href="{{ post.url | relative_url }}" class="card">
-        <img class="card-img" src="{{ post.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="{{ post.title }}">
-        <div class="card-body">
-          <span class="card-cat">{{ post.categories | first }}</span>
-          <h3>{{ post.title }}</h3>
-          <div class="card-meta"><span>{{ post.author | default: "Redação" }}</span> · <span>{{ post.date | date: "%d/%m" }}</span></div>
-        </div>
-      </a>
+      {% include card.html post=post %}
       {% endfor %}
     </div>
+    {% endif %}
 
     {% assign gp_raw = site.categories.gameplays %}
     {% if gp_raw and gp_raw.size > 0 %}
@@ -148,14 +135,7 @@ layout: default
       {% assign gp_destaque = gp_destaque_ordenado | concat: gp_destaque_sem_prio %}
       {% assign gameplays = gp_destaque | concat: gp_resto %}
       {% for post in gameplays limit:6 %}
-      <a href="{{ post.url | relative_url }}" class="card">
-        <img class="card-img" src="{{ post.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="{{ post.title }}">
-        <div class="card-body">
-          <span class="card-cat">{{ post.categories | first }}</span>
-          <h3>{{ post.title }}</h3>
-          <div class="card-meta"><span>{{ post.author | default: "Redação" }}</span> · <span>{{ post.date | date: "%d/%m" }}</span></div>
-        </div>
-      </a>
+      {% include card.html post=post %}
       {% endfor %}
     </div>
     {% endif %}
@@ -167,21 +147,24 @@ layout: default
       {% for post in posts_all limit:4 %}
       <a href="{{ post.url | relative_url }}" class="latest-item">
         <img class="latest-thumb" src="{{ post.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="{{ post.title }}">
-        <div><h4>{{ post.title }}</h4><span>{{ post.date | date: "%d/%m" }} · {{ post.date | date: "%H:%M" }}</span></div>
+        <div><h4>{{ post.title }}</h4><span>{{ post.date | date: "%d/%m/%Y" }} · {{ post.date | date: "%H:%M" }}</span></div>
       </a>
       {% endfor %}
     </div>
 
+    {% comment %} O convite pra Promoções só aparece quando tem oferta cadastrada {% endcomment %}
+    {% if site.promocoes.size > 0 %}
   <div class="promo-block">
   <span class="card-cat">Promoções</span>
   <h4>{{ site.data.textos.promo_card_titulo }}</h4>
   <p>{{ site.data.textos.promo_card_texto }}</p>
   <a href="{{ '/promocoes/' | relative_url }}" style="color:#fff; font-weight:700; font-size:13px;">Ver todas →</a>
 </div>
+    {% endif %}
 
     <div class="sidebar-block sub-block">
       <div class="logo-badge" style="background:transparent; border:none;">
-        <img src="{{ '/assets/img/logo-badge.png' | relative_url }}" alt="Décima Arte" style="width:100%; height:100%; object-fit:contain;">
+        <img src="{{ '/assets/img/logo-badge-160.png' | relative_url }}" alt="Décima Arte" style="width:100%; height:100%; object-fit:contain;">
       </div>
       <h4>Décima Arte no YouTube</h4>
       <p>Gamedev, curiosidades e gameplays toda semana.</p>

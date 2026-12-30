@@ -1,48 +1,76 @@
-<header class="site-head">
+{%- comment -%} Links da faixa de assuntos e do menu: só entra o que já tem matéria. {%- endcomment -%}
+{%- capture links_nav -%}
+{% for item in site.nav %}{% if item.categoria %}{% assign n_posts = site.categories[item.categoria] %}{% unless n_posts and n_posts.size > 0 %}{% continue %}{% endunless %}{% endif %}
+<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+{% endfor %}
+{%- endcapture -%}
+{%- capture links_assuntos -%}
+{% for par in site.data.assuntos %}{% assign a_chave = par[0] %}{% assign a_info = par[1] %}{% if a_info.faixa %}{% assign a_posts = site.tags[a_chave] %}{% if a_posts and a_posts.size > 0 %}
+<a href="{{ a_info.url | relative_url }}"{% if page.url == a_info.url %} class="active" aria-current="page"{% endif %}>{{ a_info.nome }}</a>
+{% endif %}{% endif %}{% endfor %}
+{%- endcapture -%}
+{%- assign tem_assuntos = links_assuntos | strip -%}
+<header class="site-head" id="site-head">
   <div class="head-inner">
     <a href="{{ '/' | relative_url }}" class="logo-lockup">
       <div class="logo-badge" style="background:transparent; border:none;">
-        <img src="{{ '/assets/img/logo-badge.png' | relative_url }}" alt="Décima Arte" style="width:38px; height:38px;">
+        <img src="{{ '/assets/img/logo-badge-160.png' | relative_url }}" alt="" width="38" height="38" style="width:38px; height:38px;">
       </div>
       <span class="logo-word">DÉCIMA ARTE</span>
     </a>
-    <nav class="main-nav">
-      {% for item in site.nav %}
-        <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}class="active"{% endif %}>{{ item.title }}</a>
-      {% endfor %}
+    <nav class="main-nav" aria-label="Menu principal">
+      {{ links_nav }}
     </nav>
     <div class="head-actions">
-      <a href="{{ '/apoie/' | relative_url }}" style="font-size:13px; font-weight:700; color:var(--pink-accent); white-space:nowrap;">♥ Apoie</a>
-      <div class="search-box" style="position: relative;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="text" id="site-search-input" placeholder="Buscar...">
+      <a href="{{ '/apoie/' | relative_url }}" class="link-apoie">♥ Apoie</a>
+      <div class="search-box" id="caixa-busca" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="site-search-input" placeholder="Buscar no site" aria-label="Buscar no site" autocomplete="off" enterkeyhint="search">
         <div id="site-search-results"></div>
       </div>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema">
+      <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
       <a href="https://newsletter.decimaarte.com.br" target="_blank" rel="noopener" class="btn-news">Newsletter</a>
       <a href="{{ site.youtube_url }}" target="_blank" rel="noopener" class="btn-sub">Inscreva-se</a>
     </div>
+    <div class="head-cel">
+      <button type="button" id="btn-busca" aria-label="Buscar no site" aria-expanded="false" aria-controls="caixa-busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button type="button" id="btn-menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-cel">
+        <svg class="ic-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ic-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="menu-cel" id="menu-cel" hidden>
+    <nav class="menu-cel-nav" aria-label="Menu">
+      {{ links_nav }}
+      <a href="{{ '/apoie/' | relative_url }}">Apoie o projeto <span aria-hidden="true" style="color:var(--pink-accent);">♥</span></a>
+    </nav>
+    {% if tem_assuntos != '' %}
+    <p class="menu-cel-rotulo">Assuntos</p>
+    <div class="menu-cel-assuntos">{{ links_assuntos }}</div>
+    {% endif %}
+    <div class="menu-cel-acoes">
+      <a href="{{ site.youtube_url }}" target="_blank" rel="noopener" class="btn-sub">Inscreva-se</a>
+      <a href="https://newsletter.decimaarte.com.br" target="_blank" rel="noopener" class="btn-news">Newsletter</a>
+    </div>
+    <button type="button" class="menu-cel-tema" onclick="toggleTheme()"><span class="so-claro">Mudar pro tema escuro</span><span class="so-escuro">Mudar pro tema claro</span></button>
   </div>
   <script data-goatcounter="https://decimaarte.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </header>
 
+{% if tem_assuntos != '' %}
 <div class="cat-strip">
-  <div class="wrap">
-    <a href="{{ '/categoria/lancamentos/' | relative_url }}">Lançamentos</a>
-    <a href="{{ '/categoria/pc/' | relative_url }}">PC</a>
-    <a href="{{ '/categoria/playstation/' | relative_url }}">PlayStation</a>
-    <a href="{{ '/categoria/xbox/' | relative_url }}">Xbox</a>
-    <a href="{{ '/categoria/nintendo/' | relative_url }}">Nintendo</a>
-    <a href="{{ '/categoria/tech/' | relative_url }}">Tech</a>
-    <a href="{{ '/categoria/indie/' | relative_url }}">Indie</a>
-    <a href="{{ '/categoria/game-design/' | relative_url }}">Game Design</a>
-    <a href="{{ '/categoria/retro/' | relative_url }}">Retro</a>
-    <a href="{{ '/categoria/jogos-gratis/' | relative_url }}">Jogos grátis da semana</a>
-  </div>
+  <nav class="wrap" aria-label="Assuntos">
+    {{ links_assuntos }}
+  </nav>
 </div>
+{% endif %}
 
 <script src="{{ '/assets/js/search.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/menu.js' | relative_url }}"></script>

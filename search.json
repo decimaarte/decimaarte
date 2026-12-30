@@ -10,7 +10,7 @@ permalink: /search.json
   "title": {{ post.title | jsonify }},
   "url": {{ post.url | relative_url | jsonify }},
   "excerpt": {{ post.excerpt | strip_html | truncate: 120 | jsonify }},
-  "category": {{ post.categories | first | jsonify }},
+  {% assign s_cat = post.categories | first %}"category": {{ site.data.assuntos[s_cat].nome | default: s_cat | jsonify }},
   "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}
 }
 {% assign first_item = false %}
