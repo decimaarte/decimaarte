@@ -1,35 +1,65 @@
 name: Supabase Keepalive
 
+# Mantém o banco dos comentários acordado. O Supabase grátis pausa projeto com pouco uso em 7 dias e
+# pede "alguns pedidos por dia". Um sinal por dia era pouco: em 2026 ele continuou avisando que ia pausar.
+# Por isso agora são 8 rodadas por dia (o GitHub pode pular algumas), longe da hora cheia.
+
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Gravar e limpar um ping no banco pra manter o projeto ativo
         run: |
           APIKEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx2a2JydHlxanp2amltY2ZhaGVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyMTQyMzMsImV4cCI6MjEwNDc5MDIzM30.JegRq0USoUKfUgKDM95gKz69-o0SpTEjp-FTlfS93qs"
           BASE="https://lvkbrtyqjzvjimcfahej.supabase.co/rest/v1/keepalive_ping"
 
-          INSERT_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$BASE" \
-            -H "apikey: $APIKEY" \
-            -H "Authorization: Bearer $APIKEY" \
-            -H "Content-Type: application/json" \
-            -H "Prefer: return=minimal" \
-            -d '{}')
-          echo "Status da gravação: $INSERT_STATUS"
+          # Tenta 3 vezes, pra uma falha passageira de rede não virar alarme falso.
+          for TENTATIVA in 1 2 3; do
+            INSERT_STATUS=$(curl -s -m 30 -o /dev/null -w "%{http_code}" -X POST "$BASE" \
+              -H "apikey: $APIKEY" \
+              -H "Authorization: Bearer $APIKEY" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: return=minimal" \
+              -d '{}') || INSERT_STATUS=000
+            echo "Status da gravação (tentativa $TENTATIVA): $INSERT_STATUS"
+            case "$INSERT_STATUS" in 2??) break ;; esac
+            if [ "$TENTATIVA" -lt 3 ]; then sleep 20; fi
+          done
 
           CUTOFF=$(date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%S)
-          DELETE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE "$BASE?pinged_at=lt.$CUTOFF" \
+          DELETE_STATUS=$(curl -s -m 30 -o /dev/null -w "%{http_code}" -X DELETE "$BASE?pinged_at=lt.$CUTOFF" \
             -H "apikey: $APIKEY" \
-            -H "Authorization: Bearer $APIKEY")
+            -H "Authorization: Bearer $APIKEY") || DELETE_STATUS=000
           echo "Status da limpeza: $DELETE_STATUS"
 
-          if [ "$INSERT_STATUS" -ge 400 ]; then
-            echo "Falha ao gravar o ping (status $INSERT_STATUS) — pode ser projeto pausado ou chave expirada."
-            exit 1
-          fi
+          case "$INSERT_STATUS" in
+            2??) ;;
+            *) echo "Falha ao gravar o ping (status $INSERT_STATUS): pode ser projeto pausado ou chave expirada."
+               exit 1 ;;
+          esac
           echo "Supabase respondeu normalmente. Projeto continua ativo."
+
+      - name: Avisar se o banco não respondeu
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TITULO="Supabase parado: os comentários do site estão fora do ar"
+          ABERTO=$(gh issue list --state open --search "\"$TITULO\" in:title" --json number --jq 'length')
+          if [ "$ABERTO" = "0" ]; then
+            printf '%s\n' "@${{ github.repository_owner }}, o robô tentou 3 vezes e o banco dos comentários não respondeu." "" \
+              "O mais provável é que o Supabase tenha pausado o projeto. Pra religar: entre no painel do Supabase, abra o projeto **decimaarte-comments** e clique em **Resume project**." "" \
+              "Depois feche este aviso." > aviso.md
+            gh issue create --title "$TITULO" --body-file aviso.md
+          fi
