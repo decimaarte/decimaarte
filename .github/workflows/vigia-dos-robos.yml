@@ -1,0 +1,37 @@
+name: Vigia dos Robôs
+
+# O GitHub desliga robô agendado de repositório público que fica 60 dias sem mudança.
+# Este vigia roda 2x por semana e impede isso sozinho:
+#   1. renova os robôs agendados e religa o que o GitHub tiver desligado por falta de atividade
+#      (robô que o dono desligou na mão continua desligado);
+#   2. se o repositório passar 30 dias parado, atualiza .github/status-robos.md. Isso conta como
+#      atividade e zera a contagem. O site não muda, porque essa pasta não vai pro ar;
+#   3. se um robô estiver falhando ou sem rodar, abre um aviso em Issues.
+
+on:
+  schedule:
+    - cron: "41 10 * * 1,4"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+  contents: write
+  issues: write
+
+concurrency:
+  group: vigia-dos-robos
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir e renovar os robôs
+        run: python3 .github/scripts/vigia_robos.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RAMO: ${{ github.ref_name }}
