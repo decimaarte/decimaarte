@@ -30,7 +30,7 @@ O GitHub desliga sozinho os robôs agendados de repositório público depois de 
 
 ### Matéria agendada
 
-- **Pelo painel**: "Publicar no site?" ligado e a **Data** no futuro (horário de Brasília, qualquer minuto). Salvou, está agendada. Entra no ar cerca de 1 minuto depois da hora.
+- **Pelo painel**: "Publicar no site?" ligado e a **Data** no futuro (horário de Brasília, qualquer minuto). Salvou, está agendada. Normalmente entra no ar uns 30 segundos depois de virar o minuto: o robô pede a atualização 15 s antes, pra descontar a demora do site. Num dia lento do GitHub pode levar alguns minutos.
 - **Mudar a hora, desligar ou apagar**: é só salvar no painel. O robô relê a agenda e vale o que estiver salvo.
 - **Por outra ferramenta, direto no repositório**: criar em `_posts/`, na `main`, um arquivo `AAAA-MM-DD-nome-da-materia.md` (sem acento no nome) com `published: true` e `date: 2027-01-05T15:54:00-03:00`. O `-03:00` (Brasília) é obrigatório: sem ele a matéria pode sair **3 horas antes**.
 - **Como funciona**: `.github/workflows/publicar_agendadas.yml`. Longe da hora, a rodada espera no ambiente `espera` (Settings > Environments > `espera` > **Wait timer: 30**), que não gasta máquina do GitHub. Perto da hora, o robô fica de prontidão. Sem o Wait timer funciona igual, mas ocupa uma máquina o tempo todo.
