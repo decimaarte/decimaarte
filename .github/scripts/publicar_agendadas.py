@@ -94,17 +94,12 @@ def load_posts(folder="_posts"):
     return posts
 
 
-<<<<<<< HEAD
-ESPERA = timedelta(minutes=3)        # igual ao "Wait timer" do ambiente "espera" no GitHub
-PRONTIDAO = timedelta(minutes=4)     # faltando menos que isso, fica acordado até a hora
-=======
 ESPERA = timedelta(minutes=30)        # igual ao "Wait timer" do ambiente "espera" no GitHub
 PRONTIDAO = timedelta(minutes=40)     # faltando menos que isso, fica acordado até a hora
 # O pedido sai um pouco antes da hora, pra descontar o tempo que o site leva pra atualizar. O limite é a
 # leitura do relógio pelo Jekyll: se ele olhar a hora antes da marcada, a matéria fica de fora. Em 117
 # atualizações medidas até 31/12/2026, ele nunca começou a montar menos de 16 s depois do pedido.
 ADIANTO = timedelta(seconds=15)
->>>>>>> ecc9ed9 (Agenda: pede a atualização antes da hora, descontando a demora do site)
 RODADA_MAX = timedelta(hours=3)       # depois disso passa o serviço pra uma rodada nova (o limite do GitHub é 6 h)
 WORKFLOW = "publicar_agendadas.yml"
 SITE = "https://decimaarte.com.br"
@@ -211,7 +206,7 @@ def atualizar_site(desde):
             pedido = desde
         limite = agora() + timedelta(minutes=6)
         while agora() < limite:
-            time.sleep(3)
+            time.sleep(5)
             # 5 s de folga: o relógio do GitHub pode marcar o pedido um pouco antes do nosso.
             novos = [b for b in builds() or [] if b[0] >= max(desde, pedido - timedelta(seconds=5))]
             if any(estado == "built" for _, estado in novos):
@@ -292,7 +287,7 @@ def cuidar_da_agenda():
     if os.environ.get("ESPERAR") == "true":
         # Quem segura os 30 min é o ambiente "espera". Se ele estiver sem o tempo configurado, espera aqui mesmo.
         pedido = datetime.fromtimestamp(int(os.environ.get("PEDIDO_EM") or time.time()), UTC)
-        if inicio - pedido < ESPERA - timedelta(minutes=1):
+        if inicio - pedido < ESPERA - timedelta(minutes=2):
             diz('O ambiente "espera" está sem o tempo de 30 min; esperando por aqui.')
             esperar_ate(pedido + ESPERA)
 
@@ -336,11 +331,7 @@ def main():
         diz("Agenda relida: rodada nova chamada.")
 
 
-# ---- SÓ NO ENSAIO: não abre aviso e, no lugar do mapa, vê quando a página inicial do site muda de versão
-def _versao():
-    return re.search(r"\?v=(\d+)", ler_site("/")).group(1)
-
-
+# ---- SÓ NO ENSAIO
 def avisar(materias):
     diz("(ensaio) abriria aviso")
 
@@ -349,7 +340,7 @@ def fora_do_ar(materias, minutos=5):
     limite = agora() + timedelta(minutes=minutos)
     T = materias[-1][1]
     while agora() < limite:
-        v = _versao()
+        v = re.search(r"\?v=(\d+)", ler_site("/")).group(1)
         if int(v) >= int(T.timestamp()):
             diz(f"(ensaio) RODADA relogio_do_site={int(v) - int(T.timestamp()):+d}s no_ar={(agora() - T).total_seconds():+.0f}s")
             return []
