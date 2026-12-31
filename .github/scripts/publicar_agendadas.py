@@ -94,8 +94,8 @@ def load_posts(folder="_posts"):
     return posts
 
 
-ESPERA = timedelta(minutes=30)        # igual ao "Wait timer" do ambiente "espera" no GitHub
-PRONTIDAO = timedelta(minutes=40)     # faltando menos que isso, fica acordado até a hora
+ESPERA = timedelta(minutes=3)        # igual ao "Wait timer" do ambiente "espera" no GitHub
+PRONTIDAO = timedelta(minutes=4)     # faltando menos que isso, fica acordado até a hora
 RODADA_MAX = timedelta(hours=3)       # depois disso passa o serviço pra uma rodada nova (o limite do GitHub é 6 h)
 WORKFLOW = "publicar_agendadas.yml"
 SITE = "https://decimaarte.com.br"
@@ -276,7 +276,7 @@ def cuidar_da_agenda():
     if os.environ.get("ESPERAR") == "true":
         # Quem segura os 30 min é o ambiente "espera". Se ele estiver sem o tempo configurado, espera aqui mesmo.
         pedido = datetime.fromtimestamp(int(os.environ.get("PEDIDO_EM") or time.time()), UTC)
-        if inicio - pedido < ESPERA - timedelta(minutes=2):
+        if inicio - pedido < ESPERA - timedelta(minutes=1):
             diz('O ambiente "espera" está sem o tempo de 30 min; esperando por aqui.')
             esperar_ate(pedido + ESPERA)
 
