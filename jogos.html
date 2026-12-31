@@ -1,0 +1,41 @@
+---
+layout: default
+title: Matérias por jogo
+description: "Todas as matérias do Décima Arte, separadas por jogo."
+permalink: /jogos/
+---
+{% comment %} /jogos/#gta-6 mostra só as matérias daquele jogo; /jogos/ mostra todos. O jogo vem do campo "Jogo da matéria" do painel. {% endcomment %}
+{% assign com_jogo = site.posts | where_exp: 'p', 'p.jogo' | where_exp: 'p', 'p.jogo != ""' %}
+{% assign grupos = com_jogo | group_by: 'jogo' %}
+<main class="wrap pagina-jogos" id="jogos">
+  <h1>Matérias por jogo</h1>
+  {% for g in grupos %}
+  <section class="jogo-grupo" id="{{ g.name | append: '' | slugify }}">
+    <h2 class="section-title">{{ g.name }}</h2>
+    <div class="article-grid">
+      {% for post in g.items %}
+      {% include card.html post=post %}
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <p style="color:var(--text-muted);">Ainda não tem matéria ligada a um jogo.</p>
+  {% endfor %}
+  <p id="todos-jogos" hidden><a class="see-all-jogos" href="{{ '/jogos/' | relative_url }}">Ver todos os jogos</a></p>
+</main>
+<script>
+(function () {
+  var todos = document.getElementById('todos-jogos'), h1 = document.querySelector('#jogos h1');
+  function filtra() {
+    var id = decodeURIComponent(location.hash.slice(1)), alvo = id && document.getElementById(id);
+    var um = !!(alvo && alvo.classList.contains('jogo-grupo'));
+    document.querySelectorAll('.jogo-grupo').forEach(function (s) { s.hidden = um && s !== alvo; });
+    h1.textContent = um ? alvo.querySelector('h2').textContent : 'Matérias por jogo';
+    document.getElementById('jogos').classList.toggle('um-jogo', um);
+    todos.hidden = !um;
+    if (um) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', filtra);
+  filtra();
+})();
+</script>

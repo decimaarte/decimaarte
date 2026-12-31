@@ -51,15 +51,25 @@ layout: default
   {%- assign fina = page.excerpt | strip_html | strip_newlines | strip | append: ' ' | split: '. ' | first | strip -%}
   {%- if fina.size > 170 or texto_puro contains fina -%}{%- assign fina = '' -%}{%- endif -%}
 {%- endif -%}
+{%- comment -%} Outras matérias do mesmo jogo (campo "Jogo" do painel) {%- endcomment -%}
+{%- assign do_jogo = '' | split: '' -%}
+{%- if page.jogo and page.jogo != '' -%}{%- assign do_jogo = site.posts | where: 'jogo', page.jogo -%}{%- assign jogo_url = page.jogo | append: '' | slugify | prepend: '/jogos/#' -%}{%- endif -%}
 <div class="barra-leitura" aria-hidden="true"><i id="barra-leitura"></i></div>
 <article>
   <div class="post-header">
+    {% comment %} Caminho: Início / categoria / jogo. O jogo só vira link quando já tem outra matéria dele. {% endcomment %}
+    {% assign p_cat = page.categories | first %}{% assign cat_info = site.data.assuntos[p_cat] %}
+    <nav class="caminho" aria-label="Você está em">
+      <a href="{{ '/' | relative_url }}">Início</a>
+      {% if p_cat %}<a href="{{ cat_info.url | default: '/' | relative_url }}">{{ cat_info.nome | default: p_cat }}</a>{% endif %}
+      {% if do_jogo.size > 1 %}<a href="{{ jogo_url | relative_url }}">{{ page.jogo }}</a>{% elsif page.jogo and page.jogo != '' %}<span>{{ page.jogo }}</span>{% endif %}
+    </nav>
+    {% if page.tags.size > 0 %}
     <div class="etiquetas">
-      {% assign p_cat = page.categories | first %}{% assign info = site.data.assuntos[p_cat] %}
-      {% if p_cat %}<a class="etiqueta etiqueta-cat" href="{{ info.url | default: '/' | relative_url }}">{{ info.nome | default: p_cat }}</a>{% endif %}
       {% for t in page.tags %}{% assign info = site.data.assuntos[t] %}{% if info.url %}<a class="etiqueta" href="{{ info.url | relative_url }}">{{ info.nome }}</a>
       {% endif %}{% endfor %}
     </div>
+    {% endif %}
     <h1>{{ page.title }}</h1>
     {% if fina != '' %}<p class="linha-fina">{{ fina | escape_once }}</p>{% endif %}
     <p class="tempo-leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ minutos }} min de leitura</p>
@@ -67,8 +77,9 @@ layout: default
       <div class="assina">
         {% if autor_nome == site.data.autor.nome and site.data.autor.foto %}<img src="{{ site.data.autor.foto | relative_url }}" alt="" width="46" height="46">{% else %}<span class="assina-letra" aria-hidden="true">{{ autor_nome | slice: 0 }}</span>{% endif %}
         <div>
-          {% if autor_nome == site.autor.nome %}<a class="assina-nome" href="{{ site.autor.url | relative_url }}" rel="author">{{ autor_nome }}</a>{% else %}<span class="assina-nome">{{ autor_nome }}</span>{% endif %}
+          <span class="assina-linha">{% if p_cat %}<span class="assina-cat">{{ cat_info.nome | default: p_cat }}</span> por {% endif %}{% if autor_nome == site.autor.nome %}<a class="assina-nome" href="{{ site.autor.url | relative_url }}" rel="author">{{ autor_nome }}</a>{% else %}<span class="assina-nome">{{ autor_nome }}</span>{% endif %}</span>
           <div class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }} às {{ page.date | date: "%H:%M" }}</time>{% if page.last_modified_at and page.last_modified_at != '' %}<br>Atualizado em <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d/%m/%Y" }} às {{ page.last_modified_at | date: "%H:%M" }}</time>{% endif %}</div>
+          <a class="assina-coment" id="assina-coment" href="#comments-section" hidden></a>
         </div>
       </div>
       <div class="acoes">
@@ -76,6 +87,7 @@ layout: default
         <button type="button" class="acao" id="btn-compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l6 5-6 5v-3c-5 0-8 1.5-10 5 0-6 3.5-9 10-9.5V5Z"/></svg><span aria-live="polite">Compartilhar</span></button>
       </div>
     </div>
+    {% if do_jogo.size > 1 %}<a class="ver-jogo" href="{{ jogo_url | relative_url }}">Ver as {{ do_jogo.size }} matérias de {{ page.jogo }}</a>{% endif %}
     {% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}" style="border-radius:10px; margin-bottom:{% if page.image_credit and page.image_credit != '' %}6{% else %}10{% endif %}px;">{% if page.image_credit and page.image_credit != '' %}<p class="image-credit" style="margin:0 0 14px; font-size:12.5px; line-height:1.4; color:var(--text-muted);">Imagem: {{ page.image_credit | escape }}</p>{% endif %}{% endif %}
   </div>
   <div class="post-body">
@@ -85,15 +97,16 @@ layout: default
 
     {% include caixa-autor.html %}
 
-    {% comment %} Continue lendo: primeiro as que têm uma tag em comum com esta, depois as mais novas. {% endcomment %}
-    {% assign mesmas = '' | split: '' %}{% assign outras = '' | split: '' %}
+    {% comment %} Continue lendo: primeiro as do mesmo jogo, depois as que têm uma tag em comum, depois as mais novas. {% endcomment %}
+    {% assign irmas = '' | split: '' %}{% assign mesmas = '' | split: '' %}{% assign outras = '' | split: '' %}
     {% for p in site.posts %}
       {% if p.url == page.url %}{% continue %}{% endif %}
+      {% if page.jogo and page.jogo != '' and p.jogo == page.jogo %}{% assign irmas = irmas | push: p %}{% continue %}{% endif %}
       {% assign comum = false %}
       {% for t in page.tags %}{% if p.tags contains t %}{% assign comum = true %}{% endif %}{% endfor %}
       {% if comum %}{% assign mesmas = mesmas | push: p %}{% else %}{% assign outras = outras | push: p %}{% endif %}
     {% endfor %}
-    {% assign continuar = mesmas | concat: outras %}
+    {% assign continuar = irmas | concat: mesmas | concat: outras %}
     {% if continuar.size > 0 %}
     <section class="post-bloco">
       <h2>Continue lendo</h2>
@@ -104,7 +117,7 @@ layout: default
         {% unless r_chave %}{% assign r_chave = p.categories | first %}{% endunless %}
         <a href="{{ p.url | relative_url }}">
           <img src="{{ p.image | default: '/assets/img/placeholder-card.jpg' | relative_url }}" alt="" loading="lazy" decoding="async" width="124" height="84">
-          <div><span class="etiqueta">{{ site.data.assuntos[r_chave].nome | default: r_chave }}</span><strong>{{ p.title }}</strong></div>
+          <div><span class="etiqueta">{{ site.data.assuntos[r_chave].nome | default: r_chave }}</span><strong>{{ p.title }}</strong><small>{{ p.author | default: site.autor.nome }} · {{ p.date | date: "%d/%m/%Y" }}</small></div>
         </a>
         {% endfor %}
       </div>
@@ -213,6 +226,11 @@ layout: default
       listDiv.appendChild(el('p', { style: 'opacity:0.6;' }, 'Os comentários estão fora do ar agora. Volta daqui a pouco.'));
       return;
     }
+    // quantidade ao lado do autor: só aparece quando já tem comentário
+    const noTopo = document.getElementById('assina-coment');
+    const n = comments ? comments.length : 0;
+    noTopo.hidden = n === 0;
+    noTopo.textContent = n === 1 ? '1 comentário' : n + ' comentários';
     document.getElementById('comments-total').textContent = '(' + (comments ? comments.length : 0) + ')';
     const user = await getUser();
     if (!comments || !comments.length) {

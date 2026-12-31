@@ -9,8 +9,19 @@
     <p>{{ a.bio | escape }}</p>
     <div class="author-box-links">
       <a href="{{ site.autor.url | relative_url }}">Mais matérias dele</a>
-      <a href="{{ site.youtube_url }}" target="_blank" rel="noopener">Canal no YouTube ↗</a>
     </div>
+    {% comment %} Redes: só aparece a que tiver endereço em _data/autor.yml (painel: Textos do site > Sobre o autor) {% endcomment %}
+    {% if a.redes %}
+    <div class="author-box-redes">
+      {% if a.redes.youtube and a.redes.youtube != '' %}<a href="{{ a.redes.youtube | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3Z" fill="currentColor"/></svg>YouTube</a>{% endif %}
+      {% if a.redes.tiktok and a.redes.tiktok != '' %}<a href="{{ a.redes.tiktok | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>TikTok</a>{% endif %}
+      {% if a.redes.telegram and a.redes.telegram != '' %}<a href="{{ a.redes.telegram | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11.5 20 21 4ZM9 13.5 21 4"/></svg>Telegram</a>{% endif %}
+      {% if a.redes.instagram and a.redes.instagram != '' %}<a href="{{ a.redes.instagram | escape }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      {% if a.redes.x and a.redes.x != '' %}<a href="{{ a.redes.x | escape }}" target="_blank" rel="noopener">X</a>{% endif %}
+      {% if a.redes.discord and a.redes.discord != '' %}<a href="{{ a.redes.discord | escape }}" target="_blank" rel="noopener">Discord</a>{% endif %}
+      {% if a.redes.twitch and a.redes.twitch != '' %}<a href="{{ a.redes.twitch | escape }}" target="_blank" rel="noopener">Twitch</a>{% endif %}
+    </div>
+    {% endif %}
   </div>
 </aside>
 <style>
@@ -21,6 +32,11 @@
   .post-body .author-box a.author-box-nome { display: inline-block; margin: 2px 0 6px; font-family: var(--font-display); font-size: 22px; color: var(--text-main); text-decoration: none; }
   .author-box p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
   .author-box-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 600; }
-  @media (max-width: 640px) { .author-box { flex-direction: column; align-items: center; text-align: center; } .author-box-links { justify-content: center; } }
+  .author-box-redes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .post-body .author-box-redes a, [data-theme="dark"] .post-body .author-box-redes a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1; color: var(--text-main); text-decoration: none; }
+  .post-body .author-box-redes a:hover { border-color: var(--purple-accent); }
+  .author-box-redes svg { width: 18px; height: 18px; color: var(--purple-accent); }
+  [data-theme="dark"] .author-box-redes svg { color: #B992EF; }
+  @media (max-width: 640px) { .author-box { flex-direction: column; align-items: center; text-align: center; } .author-box-links, .author-box-redes { justify-content: center; } }
 </style>
 {% endif %}

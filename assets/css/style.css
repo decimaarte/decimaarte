@@ -507,3 +507,30 @@ footer { border-top: 1px solid var(--line); background: var(--bg-surface); paddi
 [data-theme="dark"] .btn-news { color: #B992EF; }
 [data-theme="dark"] .btn-news:hover { color: #fff; }
 @media (max-width: 800px) { .post-newsletter-cta { margin-left: 16px; margin-right: 16px; } }
+
+/* ---------- Matéria: caminho, assinatura, jogo; e voltar ao topo ---------- */
+.caminho { display: flex; flex-wrap: wrap; align-items: center; margin: -8px 0 8px; font-size: 14px; color: var(--text-muted); }
+.caminho a, .caminho span { padding: 8px 0; }
+.caminho a { font-weight: 600; color: var(--purple-accent); }
+[data-theme="dark"] .caminho a { color: #B992EF; }
+.caminho a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.caminho > * + *::before { content: "/"; display: inline-block; margin: 0 9px; font-weight: 400; color: var(--text-muted); }
+.assina-linha { display: block; font-size: 15px; line-height: 1.35; }
+.assina-linha .assina-nome { display: inline; }
+.assina-linha .assina-cat { font-weight: 700; }
+.assina-linha a.assina-nome { color: var(--purple-accent); }
+[data-theme="dark"] .assina-linha a.assina-nome { color: #B992EF; }
+.assina-coment { display: inline-block; padding: 4px 0; font-size: 13.5px; font-weight: 700; color: var(--purple-accent); text-decoration: underline; text-underline-offset: 3px; }
+.assina-coment[hidden] { display: none; }
+[data-theme="dark"] .assina-coment { color: #B992EF; }
+.ver-jogo { display: flex; align-items: center; justify-content: center; min-height: 46px; margin: -6px 0 20px; padding: 8px 18px; border-radius: 999px; background: var(--purple-dark); font-size: 14.5px; font-weight: 700; text-align: center; }
+.ver-jogo:hover { filter: brightness(1.06); }
+.continue small { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.pagina-jogos { padding-top: 34px; padding-bottom: 50px; }
+.pagina-jogos h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4vw, 38px); line-height: 1.12; margin: 0 0 22px; }
+.um-jogo .section-title, .jogo-grupo[hidden] { display: none; }
+.see-all-jogos { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--purple-accent); border-radius: 999px; font-size: 14.5px; font-weight: 700; }
+.volta-topo { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--purple-accent); color: #fff; box-shadow: 0 4px 14px rgba(18, 12, 40, .3); cursor: pointer; }
+.volta-topo[hidden] { display: none; }
+.volta-topo svg { width: 24px; height: 24px; }
+.volta-topo:focus-visible, .caminho a:focus-visible, .ver-jogo:focus-visible { outline: 2px solid var(--pink-accent); outline-offset: 2px; }

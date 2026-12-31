@@ -45,7 +45,9 @@ O GitHub desliga sozinho os robôs agendados de repositório público depois de 
 - **Tempo de leitura**: palavras do texto ÷ `leitura_palavras_por_minuto` (200, em `_config.yml`), arredondado.
 - **Menu e faixa de assuntos**: nomes e endereços em `_data/assuntos.yml`. Um link só aparece quando já existe matéria naquela categoria ou tag; na primeira publicada, aparece sozinho.
 - **Leia mais no meio do texto**: uma lista em que cada linha é só um link pra outra matéria do site ganha a bolinha colorida sozinha.
-- **Continue lendo**: 4 matérias, primeiro as que têm uma tag em comum.
+- **Jogo da matéria** (campo `jogo`): aparece no caminho do alto (Início / Notícias / jogo). Com 2 ou mais matérias do mesmo jogo, aparece o botão que abre todas, em `/jogos/#nome-do-jogo`.
+- **Redes do autor**: `_data/autor.yml`, lista `redes`. Rede sem endereço não aparece.
+- **Continue lendo**: 4 matérias, primeiro as do mesmo jogo, depois as que têm uma tag em comum.
 
 ## Painel de edição visual — acesso
 

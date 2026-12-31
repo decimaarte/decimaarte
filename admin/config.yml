@@ -59,6 +59,7 @@ collections:
           - { label: "Retro", value: "retro" }
           - { label: "Jogos grátis da semana", value: "jogos-gratis" }
           - { label: "Gift Cards", value: "gift-cards" }
+      - { label: "Jogo da matéria (opcional)", name: "jogo", widget: "string", required: false, hint: "Nome do jogo, sempre escrito igual. Ex.: GTA 6. Aparece no caminho do alto e, a partir da 2ª matéria do mesmo jogo, liga todas elas." }
       - { label: "Imagem de destaque", name: "image", widget: "image", required: false }
       - { label: "Crédito da imagem (opcional)", name: "image_credit", widget: "string", required: false, hint: "Só o nome da fonte, sem escrever 'Imagem:'. Ex.: Divulgação / Xbox Game Studios. Aparece em letra pequena embaixo da imagem na matéria." }
       - { label: "Resumo (aparece nos cards)", name: "excerpt", widget: "text", required: false }
@@ -261,6 +262,19 @@ collections:
           - { label: "Nome", name: "nome", widget: "string", hint: "Tem que ser igual ao campo Autor das matérias." }
           - { label: "Foto (aparece redonda)", name: "foto", widget: "image", required: false, hint: "Foto quadrada, de rosto, pelo menos 300x300." }
           - { label: "Texto curto sobre você", name: "bio", widget: "text", required: false, hint: "2 ou 3 frases. Enquanto estiver vazio, a caixa não aparece no site." }
+          - label: "Redes (botões na caixa do autor)"
+            name: "redes"
+            widget: "object"
+            required: false
+            hint: "Cole o endereço completo, começando com https://. Rede vazia não aparece."
+            fields:
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "TikTok", name: "tiktok", widget: "string", required: false }
+              - { label: "Telegram", name: "telegram", widget: "string", required: false }
+              - { label: "Instagram", name: "instagram", widget: "string", required: false }
+              - { label: "X (Twitter)", name: "x", widget: "string", required: false }
+              - { label: "Discord", name: "discord", widget: "string", required: false }
+              - { label: "Twitch", name: "twitch", widget: "string", required: false }
 
   - name: "paginas"
     label: "Páginas fixas"

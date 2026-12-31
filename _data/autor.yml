@@ -3,3 +3,8 @@
 nome: Deivisson Freitas
 foto: /assets/img/autor/deivisson-freitas.jpg
 bio: Deivisson Freitas é o criador do canal Décima Arte. Joga desde os 4 anos, num PC das antigas, e o PlayStation 2 marcou a infância dele. Estuda game design por conta própria, sonha em ser game dev e aqui escreve sobre games, curiosidades e bastidores de desenvolvimento.
+# Redes na caixa do autor: só aparece a que tiver endereço.
+redes:
+  youtube: "https://www.youtube.com/@decima10arte"
+  tiktok: "https://www.tiktok.com/@decima10arte"
+  telegram: "https://t.me/decima10arte"
