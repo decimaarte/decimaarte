@@ -1,0 +1,29 @@
+name: Teste dos robôs (temporário)
+on:
+  push:
+    branches: [teste-agendamento]
+permissions:
+  contents: read
+jobs:
+  montar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Montar antes da hora
+        uses: actions/jekyll-build-pages@v1
+        with: { destination: ./_antes }
+      - run: |
+          date -u; echo "ANTES:"; ls _antes/noticias | grep ensaio || echo nenhuma; grep -h '^date' _posts/*ensaio*
+          A=$(date -d "$(grep -h '^date' _posts/*ensaio-a.md | cut -c7-)" +%s); sleep $((A-$(date +%s)+1)); date -u
+      - name: Montar na hora da A
+        uses: actions/jekyll-build-pages@v1
+        with: { destination: ./_a }
+      - run: |
+          echo "NA HORA DA A:"; ls _a/noticias | grep ensaio || echo nenhuma
+          B=$(TZ=America/Sao_Paulo date -d "$(grep -h '^date' _posts/*ensaio-b.md | cut -c7-)" +%s); sleep $((B-$(date +%s)+1)); date -u
+      - name: Montar na hora da B
+        uses: actions/jekyll-build-pages@v1
+        with: { destination: ./_b }
+      - run: |
+          echo "NA HORA DA B:"; ls _b/noticias | grep ensaio || echo nenhuma

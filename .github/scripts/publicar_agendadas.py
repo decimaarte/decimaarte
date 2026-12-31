@@ -315,5 +315,25 @@ def main():
         diz("Agenda relida: rodada nova chamada.")
 
 
+# ---- SÓ NO ENSAIO: não abre aviso e, no lugar do mapa, vê quando a página inicial do site muda de versão
+def _versao():
+    return re.search(r"\?v=(\d+)", ler_site("/")).group(1)
+
+
+def avisar(materias):
+    diz("(ensaio) abriria aviso")
+
+
+def fora_do_ar(materias, minutos=5):
+    limite = agora() + timedelta(minutes=minutos)
+    while agora() < limite:
+        v, mapa = _versao(), ler_site("/sitemap.xml")
+        if int(v) >= int(materias[-1][1].timestamp()):
+            diz(f"(ensaio) home nova vista {(agora() - materias[-1][1]).total_seconds():.0f} s depois da hora; versao {v}")
+            return []
+        time.sleep(3)
+    return materias
+
+
 if __name__ == "__main__":
     main()

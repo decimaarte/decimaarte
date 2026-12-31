@@ -12,7 +12,7 @@ name: Publicar Matérias Agendadas
 
 on:
   push:
-    branches: [main]
+    branches: [teste-agendamento]
     paths:
       - "_posts/**"
       - ".github/workflows/publicar_agendadas.yml"
