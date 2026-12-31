@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><style>body{margin:0;display:flex;gap:8px;background:#777}iframe{border:0;background:#fff}</style><script>
+var q=new URLSearchParams(location.search),h=q.get('h')||980;
+q.getAll('f').forEach(function(f){var p=f.split('|'),i=document.createElement('iframe');i.src=p[0];i.width=p[1]||390;i.height=h;document.body?document.body.append(i):document.documentElement.append(i);
+i.onload=function(){setTimeout(function(){var w=i.contentWindow,d=w.document;d.documentElement.style.scrollBehavior='auto';if(p[2]){if(/^\d+$/.test(p[2]))w.scrollTo(0,+p[2]);else{var e=d.querySelector(p[2]);w.scrollTo(0,e.getBoundingClientRect().top+w.scrollY-60)}}if(p[3])d.querySelector(p[3]).click();if(p[4]){var c=d.querySelector('#site-search-input');c.value=p[4];c.dispatchEvent(new w.Event('input'))}},600)}});
+</script>
