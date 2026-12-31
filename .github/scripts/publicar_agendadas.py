@@ -96,19 +96,27 @@ def load_posts(folder="_posts"):
 
 ESPERA = timedelta(minutes=30)        # igual ao "Wait timer" do ambiente "espera" no GitHub
 PRONTIDAO = timedelta(minutes=40)     # faltando menos que isso, fica acordado até a hora
+# O pedido sai um pouco antes da hora, pra descontar o tempo que o site leva pra atualizar. O limite é a
+# leitura do relógio pelo Jekyll: se ele olhar a hora antes da marcada, a matéria fica de fora. Em 117
+# atualizações medidas até 31/12/2026, ele nunca começou a montar menos de 16 s depois do pedido.
+ADIANTO = timedelta(seconds=15)
 RODADA_MAX = timedelta(hours=3)       # depois disso passa o serviço pra uma rodada nova (o limite do GitHub é 6 h)
 WORKFLOW = "publicar_agendadas.yml"
 SITE = "https://decimaarte.com.br"
 TITULO_AVISO = "Matéria agendada não entrou no ar"
 
 
+def hora_do_pedido(post):
+    return post[1] - ADIANTO
+
+
 def pick_due(posts, last_build_start, now):
-    """Matérias que já passaram da hora e que o último build não pegou."""
-    return sorted([p for p in posts if last_build_start < p[1] <= now], key=lambda p: p[1])
+    """Matérias que já chegaram na hora do pedido e que o último build não pegou."""
+    return sorted([p for p in posts if last_build_start < hora_do_pedido(p) <= now], key=lambda p: p[1])
 
 
 def pick_upcoming(posts, now):
-    return sorted([p for p in posts if p[1] > now], key=lambda p: p[1])
+    return sorted([p for p in posts if hora_do_pedido(p) > now], key=lambda p: p[1])
 
 
 def decidir(posts, last_build_start, now):
@@ -255,9 +263,12 @@ def publicar(vencidas):
     """Põe as vencidas no ar e confere. Devolve as que não entraram."""
     for m in vencidas:
         diz(f"Na hora: **{m[0]}** (marcada pra {fmt(m[1])}).")
-    montou = atualizar_site(vencidas[-1][1])
-    # Quem foi apagada, adiada ou desligada durante a rodada não conta como falha: a mudança chama outra rodada.
-    faltam = fora_do_ar(vencidas, minutos=5 if montou else 0)
+    montou = atualizar_site(hora_do_pedido(vencidas[-1]))
+    faltam = fora_do_ar(vencidas, minutos=1 if montou else 0)
+    if faltam and montou:
+        diz("O site atualizou sem a matéria; pedindo de novo.")
+        montou = atualizar_site(agora())
+        faltam = fora_do_ar(vencidas, minutos=5 if montou else 0)
     if faltam:
         diz("Fora do ar depois da hora: " + "; ".join(m[0] for m in faltam))
         avisar(faltam)
@@ -292,7 +303,7 @@ def cuidar_da_agenda():
         acao, alvo = decidir(posts, corte, agora())
         if acao == "publicar":
             falhou = bool(publicar(alvo)) or falhou
-            corte = alvo[-1][1]
+            corte = hora_do_pedido(alvo[-1])
         elif acao == "nada":
             diz("Nenhuma matéria agendada.")
             break
@@ -302,7 +313,7 @@ def cuidar_da_agenda():
             break
         else:
             diz(f"De prontidão pra **{alvo[0]}**, {fmt(alvo[1])}.")
-            esperar_ate(alvo[1] + timedelta(seconds=1))
+            esperar_ate(hora_do_pedido(alvo))
     if falhou:
         sys.exit(1)   # a rodada fica vermelha e o horário automático tenta de novo depois
 
