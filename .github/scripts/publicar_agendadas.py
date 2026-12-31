@@ -24,7 +24,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-BRT = ZoneInfo("America/Sao_Paulo")   # data sem fuso é lida como horário de Brasília (igual ao _config.yml)
+BRT = ZoneInfo("America/Sao_Paulo")
 UTC = timezone.utc
 
 DATE_RE = re.compile(
@@ -37,14 +37,19 @@ NAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-(.+)\.(?:md|markdown|html)$", re
 
 
 def parse_date(text):
-    """Converte o texto do campo date: em datetime com fuso. None se não entender."""
-    m = DATE_RE.match(text.strip().strip("'\""))
+    """Converte o texto do campo date: em datetime com fuso. None se não entender.
+
+    Sem fuso, segue o que o Jekyll faz (testado em 31/12/2026): com segundos e sem aspas
+    ("2027-01-05 15:54:00") ele lê como UTC, ou seja, 3 h ANTES do que parece. Nos outros
+    formatos, é horário de Brasília. Por isso o certo é sempre escrever o -03:00.
+    """
+    text = text.strip()
+    m = DATE_RE.match(text.strip("'\""))
     if not m:
         return None
     y, mo, d, hh, mm, ss, off = m.groups()
-    hh, mm, ss = int(hh or 0), int(mm or 0), int(ss or 0)
     if off is None:
-        tz = BRT
+        tz = UTC if ss is not None and text[:1] not in "'\"" else BRT
     elif off.upper() in ("Z", "UTC"):
         tz = UTC
     else:
@@ -53,7 +58,7 @@ def parse_date(text):
         oh = int(digits[:2])
         om = int(digits[2:4]) if len(digits) >= 4 else 0
         tz = timezone(sign * timedelta(hours=oh, minutes=om))
-    return datetime(int(y), int(mo), int(d), hh, mm, ss, tzinfo=tz).astimezone(UTC)
+    return datetime(int(y), int(mo), int(d), int(hh or 0), int(mm or 0), int(ss or 0), tzinfo=tz).astimezone(UTC)
 
 
 def read_post(path):

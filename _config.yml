@@ -6,7 +6,7 @@ email: contato@decimaarte.com.br
 youtube_url: "https://www.youtube.com/@decima10arte?sub_confirmation=1"
 telegram_url: "https://t.me/decima10arte"
 lang: pt-BR
-timezone: America/Sao_Paulo   # datas de matéria sem fuso são lidas como horário de Brasília (agendamento)
+timezone: America/Sao_Paulo   # horário de Brasília. Na data da matéria, escreva sempre o -03:00 (veja README)
 logo: /assets/img/logo-badge.png
 
 plugins:
