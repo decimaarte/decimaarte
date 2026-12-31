@@ -1,51 +1,79 @@
 name: Publicar Matérias Agendadas
 
-# Olha se alguma matéria agendada já passou da hora e ainda não está no ar.
-# Se tiver, pede um build ao GitHub Pages. Se não tiver, não faz nada.
-# Também dá pra rodar na mão: Actions > Publicar Matérias Agendadas > Run workflow.
-#
-# ATENÇÃO: o horário automático do GitHub (schedule) é "melhor esforço": pode atrasar ou ser pulado
-# (principalmente na virada da hora). Por isso os minutos abaixo fogem de :00 e :30.
-# Pra ser confiável de verdade, um relógio externo pode chamar este workflow (workflow_dispatch).
+# Põe no ar, na hora marcada, as matérias com data no futuro. Como funciona (mais detalhes no README):
+#   1. Salvou, mudou ou apagou uma matéria: o robô relê a agenda e chama uma rodada nova, que toma o
+#      lugar da que estava esperando.
+#   2. Falta mais de 40 min: a rodada fica parada no ambiente "espera" (Settings > Environments), que
+#      segura 30 min sem gastar máquina do GitHub, e depois confere de novo.
+#   3. Falta menos que isso: o robô fica de prontidão e pede a atualização do site no segundo certo.
+#   4. O horário automático (schedule) é só reserva: o GitHub atrasa ele em horas. Ele retoma a agenda
+#      se alguma rodada se perder.
+# Pra rodar na mão: Actions > Publicar Matérias Agendadas > Run workflow.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+      - ".github/workflows/publicar_agendadas.yml"
+      - ".github/scripts/publicar_agendadas.py"
   schedule:
     - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
     inputs:
       forcar:
-        description: "Pedir um build agora, mesmo sem matéria pendente"
+        description: "Atualizar o site agora, mesmo sem matéria pendente"
         type: boolean
         default: false
+      esperar:
+        description: "(uso do robô) esperar 30 min antes de olhar a agenda"
+        type: boolean
+        default: false
+      continuacao:
+        description: "(uso do robô) continuar a rodada anterior"
+        type: boolean
+        default: false
+      pedido_em:
+        description: "(uso do robô) quando a espera começou"
+        type: string
+        default: ""
 
 permissions:
+  actions: write     # chamar a próxima rodada
   contents: read
-  pages: write
+  issues: write      # avisar se uma matéria não entrar
+  pages: write       # pedir a atualização do site
 
+# Só uma rodada cuida da agenda por vez. Rodada nova cancela a antiga, menos quando é continuação dela.
 concurrency:
-  group: publicar-agendadas
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'workflow_dispatch' && format('agenda-{0}', github.ref_name) || format('aviso-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' && !inputs.continuacao }}
 
 jobs:
-  checar:
-    name: Checar e publicar
+  agenda:
+    name: Cuidar da agenda
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 330
+    environment:
+      name: ${{ inputs.esperar && 'espera' || '' }}
+      deployment: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: |
             _posts
             .github/scripts
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Verificar matérias vencidas
-        run: python .github/scripts/publicar_agendadas.py
+      - name: Publicar na hora
+        run: python3 -u .github/scripts/publicar_agendadas.py
         env:
           # Se o token padrão não tiver permissão pra pedir build, crie o segredo PAGES_TOKEN.
-          GH_TOKEN: ${{ secrets.PAGES_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
           REPO: ${{ github.repository }}
+          RAMO: ${{ github.ref_name }}
+          DONO: ${{ github.repository_owner }}
+          EVENTO: ${{ github.event_name }}
           FORCAR: ${{ inputs.forcar }}
+          ESPERAR: ${{ inputs.esperar }}
+          PEDIDO_EM: ${{ inputs.pedido_em }}

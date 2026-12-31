@@ -1,16 +1,16 @@
 """
-Publica matérias agendadas.
+Publica matérias agendadas na hora marcada (veja .github/workflows/publicar_agendadas.yml).
 
 O Jekyll NÃO coloca no ar post com data futura, e o GitHub Pages só reconstrói o site quando
-alguém faz um commit. Este script roda de tempos em tempos (veja publicar_agendadas.yml) e:
+alguém faz um commit ou pede. Este script lê a data de cada matéria em _posts/ e:
 
-  1. lê a data de cada matéria em _posts/;
-  2. descobre quando foi o último build do site que deu certo;
-  3. se existe matéria cuja data caiu DEPOIS desse build e já passou, pede um build novo ao GitHub Pages.
+  - no aviso de mudança (push) ou no horário automático (schedule): se existe matéria agendada,
+    chama uma rodada que cuida da agenda;
+  - na rodada (workflow_dispatch): espera a próxima matéria, pede a atualização do site na hora
+    dela, confere se entrou no ar e segue pra próxima.
 
-Se não tem nada vencido, não faz nada (não gasta os ~10 builds/hora que o Pages permite).
-
-Uso manual (botão "Run workflow"): marque "forcar" pra pedir um build mesmo sem matéria pendente.
+O site é sempre montado com o que está no repositório naquele instante. Então matéria apagada,
+adiada ou desligada não entra, mesmo que o robô já estivesse contando com ela.
 """
 import glob
 import json
@@ -18,6 +18,9 @@ import os
 import re
 import subprocess
 import sys
+import time
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -86,6 +89,14 @@ def load_posts(folder="_posts"):
     return posts
 
 
+ESPERA = timedelta(minutes=30)        # igual ao "Wait timer" do ambiente "espera" no GitHub
+PRONTIDAO = timedelta(minutes=40)     # faltando menos que isso, fica acordado até a hora
+RODADA_MAX = timedelta(hours=3)       # depois disso passa o serviço pra uma rodada nova (o limite do GitHub é 6 h)
+WORKFLOW = "publicar_agendadas.yml"
+SITE = "https://decimaarte.com.br"
+TITULO_AVISO = "Matéria agendada não entrou no ar"
+
+
 def pick_due(posts, last_build_start, now):
     """Matérias que já passaram da hora e que o último build não pegou."""
     return sorted([p for p in posts if last_build_start < p[1] <= now], key=lambda p: p[1])
@@ -95,8 +106,24 @@ def pick_upcoming(posts, now):
     return sorted([p for p in posts if p[1] > now], key=lambda p: p[1])
 
 
-def gh(*args):
-    return subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+def decidir(posts, last_build_start, now):
+    """O que fazer agora: ("publicar", vencidas), ("prontidao", próxima), ("esperar", próxima) ou ("nada", None)."""
+    due = pick_due(posts, last_build_start, now)
+    if due:
+        return "publicar", due
+    up = pick_upcoming(posts, now)
+    if not up:
+        return "nada", None
+    return ("prontidao" if up[0][1] - now <= PRONTIDAO else "esperar"), up[0]
+
+
+def agora():
+    return datetime.now(UTC)
+
+
+def gh(*args, token=None):
+    env = {**os.environ, "GH_TOKEN": token} if token else None
+    return subprocess.run(["gh", "api", *args], capture_output=True, text=True, env=env)
 
 
 def parse_ts(s):
@@ -107,70 +134,185 @@ def fmt(dt):
     return dt.astimezone(BRT).strftime("%d/%m %H:%M")
 
 
-def main():
-    repo = os.environ["REPO"]
-    force = os.environ.get("FORCAR", "").strip().lower() == "true"
-    now = datetime.now(UTC)
-    posts = load_posts()
-    lines = ["## Matérias agendadas", ""]
+def diz(texto=""):
+    print(f"[{agora().astimezone(BRT):%H:%M:%S}] {texto}")
+    resumo = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumo:
+        with open(resumo, "a", encoding="utf-8") as f:
+            f.write(f"- {agora().astimezone(BRT):%d/%m %H:%M:%S} · {texto}\n")
 
-    last_ok, pending_after = None, False
-    r = gh(f"repos/{repo}/pages/builds?per_page=30")
-    if r.returncode == 0:
-        builds = json.loads(r.stdout or "[]")
-        oks = [parse_ts(b["created_at"]) for b in builds if b.get("status") == "built" and b.get("created_at")]
-        last_ok = max(oks) if oks else None
-        if last_ok:
-            pending_after = any(
-                b.get("status") in ("queued", "building") and parse_ts(b["created_at"]) >= last_ok
-                for b in builds if b.get("created_at")
-            )
-    else:
-        print("Aviso: não consegui listar os builds do Pages:", r.stderr.strip())
-    if last_ok is None:
-        last_ok = now - timedelta(minutes=45)   # plano B: olha a última meia hora e pouco
-        lines.append("_Não achei o último build; usando janela de 45 min._")
 
-    due = pick_due(posts, last_ok, now)
-    lines.append(f"Último build ok (início): **{fmt(last_ok)}** (Brasília) · agora: **{fmt(now)}**")
-    lines.append("")
+def builds():
+    """Últimas atualizações do site, ou None se o GitHub não respondeu."""
+    r = gh(f"repos/{os.environ['REPO']}/pages/builds?per_page=30")
+    if r.returncode != 0:
+        print("Aviso: não consegui listar os builds do Pages:", (r.stderr or r.stdout).strip())
+        return None
+    return [(parse_ts(b["created_at"]), b.get("status")) for b in json.loads(r.stdout or "[]") if b.get("created_at")]
 
-    trigger = bool(due) or force
-    if due:
-        lines.append(f"**Vencidas e fora do ar ({len(due)}):**")
-        lines += [f"- {fmt(p[1])} — {p[0]}" for p in due]
-    elif force:
-        lines.append("Pedido manual: sem matéria pendente, mas vou pedir o build mesmo assim.")
-    else:
-        lines.append("Nada pendente.")
 
-    if trigger and pending_after and not force:
-        lines.append("")
-        lines.append("Já existe um build na fila/rodando depois do último ok. Aguardando.")
-        trigger = False
+def ultimo_build_ok():
+    lista = builds()
+    oks = [quando for quando, estado in lista or [] if estado == "built"]
+    # Plano B: sem a lista, olha a última janela que o horário automático pode ter pulado.
+    return max(oks) if oks else agora() - timedelta(hours=12)
 
-    code = 0
-    if trigger:
-        rr = gh("-X", "POST", f"repos/{repo}/pages/builds")
-        lines.append("")
-        if rr.returncode == 0:
-            lines.append("✅ Build pedido ao GitHub Pages.")
+
+def chamar_rodada(esperar=False, continuacao=False):
+    args = ["-X", "POST", f"repos/{os.environ['REPO']}/actions/workflows/{WORKFLOW}/dispatches",
+            "-f", f"ref={os.environ['RAMO']}",
+            "-f", f"inputs[esperar]={str(esperar).lower()}",
+            "-f", f"inputs[continuacao]={str(continuacao).lower()}",
+            "-f", f"inputs[pedido_em]={int(time.time())}"]
+    for tentativa in range(4):
+        r = gh(*args)
+        if r.returncode == 0:
+            return
+        time.sleep(10 * (tentativa + 1))
+    sys.exit("Não consegui chamar a próxima rodada: " + (r.stderr or r.stdout).strip())
+
+
+def pedir_build():
+    r = gh("-X", "POST", f"repos/{os.environ['REPO']}/pages/builds", token=os.environ.get("PAGES_TOKEN"))
+    if r.returncode != 0:
+        diz("Não consegui pedir a atualização: " + (r.stderr or r.stdout).strip())
+    return r.returncode == 0
+
+
+def atualizar_site(desde):
+    """Garante uma atualização do site começada depois de `desde`. Devolve True quando ela termina bem."""
+    for tentativa in range(3):
+        novos = [b for b in builds() or [] if b[0] >= desde]
+        if not any(estado in ("built", "queued", "building", None) for _, estado in novos):
+            pedido = agora()
+            if not pedir_build():
+                time.sleep(20)
+                continue
+            diz("Atualização do site pedida.")
         else:
-            code = 1
-            lines.append("❌ Não consegui pedir o build: " + (rr.stderr.strip() or rr.stdout.strip()))
-            lines.append("Se for erro de permissão (403), crie o segredo PAGES_TOKEN (veja instruções).")
+            pedido = desde
+        limite = agora() + timedelta(minutes=6)
+        while agora() < limite:
+            time.sleep(5)
+            # 5 s de folga: o relógio do GitHub pode marcar o pedido um pouco antes do nosso.
+            novos = [b for b in builds() or [] if b[0] >= max(desde, pedido - timedelta(seconds=5))]
+            if any(estado == "built" for _, estado in novos):
+                return True
+            if novos and all(estado == "errored" for _, estado in novos):
+                diz("O GitHub deu erro ao montar o site.")
+                desde = max(b[0] for b in novos) + timedelta(seconds=1)
+                break
+    return False
 
-    up = pick_upcoming(posts, now)
-    lines += ["", f"**Na fila ({len(up)}):**"]
-    lines += [f"- {fmt(p[1])} — {p[0]}" for p in up[:25]] or ["- (nenhuma)"]
 
-    out = "\n".join(lines)
-    print(out)
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as f:
-            f.write(out + "\n")
-    sys.exit(code)
+def endereco(path):
+    """Pedaço final do endereço da matéria (o nome do arquivo sem a data)."""
+    return "/" + NAME_RE.match(os.path.basename(path)).group(4) + "/"
+
+
+def ler_site(caminho):
+    pedido = urllib.request.Request(SITE + caminho, headers={"User-Agent": "robo-do-site"})
+    with urllib.request.urlopen(pedido, timeout=20) as resposta:
+        return resposta.read().decode("utf-8", "replace")
+
+
+def fora_do_ar(materias, minutos=5):
+    """Confere no mapa do site quais matérias ainda não aparecem."""
+    limite = agora() + timedelta(minutes=minutos)
+    while True:
+        try:
+            mapa = urllib.parse.unquote(ler_site("/sitemap.xml")).lower()
+            faltam = [m for m in materias if endereco(m[2]).lower() not in mapa]
+        except OSError as erro:
+            print("Aviso: o site não respondeu:", erro)
+            faltam = materias
+        if not faltam or agora() >= limite:
+            return faltam
+        time.sleep(5)
+
+
+def avisar(materias):
+    """Abre um aviso em Issues, que chega por e-mail. Não repete se já houver um aberto."""
+    repo = os.environ["REPO"]
+    r = gh(f"repos/{repo}/issues?state=open&per_page=100")
+    if r.returncode == 0 and any(i["title"] == TITULO_AVISO for i in json.loads(r.stdout or "[]")):
+        return
+    corpo = "\n".join([
+        f"@{os.environ['DONO']}, passou da hora e estas matérias ainda não apareceram no site:", "",
+        *[f"- {fmt(m[1])}: {m[0]}" for m in materias], "",
+        "O robô tentou 3 vezes. Pra tentar de novo: **Actions** > **Publicar Matérias Agendadas** > "
+        "**Run workflow**, com a primeira caixa marcada. Depois feche este aviso.",
+    ])
+    gh("-X", "POST", f"repos/{repo}/issues", "-f", f"title={TITULO_AVISO}", "-f", f"body={corpo}")
+
+
+def publicar(vencidas):
+    """Põe as vencidas no ar e confere. Devolve as que não entraram."""
+    for m in vencidas:
+        diz(f"Na hora: **{m[0]}** (marcada pra {fmt(m[1])}).")
+    montou = atualizar_site(vencidas[-1][1])
+    # Quem foi apagada, adiada ou desligada durante a rodada não conta como falha: a mudança chama outra rodada.
+    faltam = fora_do_ar(vencidas, minutos=5 if montou else 0)
+    if faltam:
+        diz("Fora do ar depois da hora: " + "; ".join(m[0] for m in faltam))
+        avisar(faltam)
+    else:
+        diz("No ar e conferido.")
+    return faltam
+
+
+def esperar_ate(quando):
+    while (falta := (quando - agora()).total_seconds()) > 0:
+        time.sleep(min(falta, 300))
+
+
+def cuidar_da_agenda():
+    inicio = agora()
+    if os.environ.get("ESPERAR") == "true":
+        # Quem segura os 30 min é o ambiente "espera". Se ele estiver sem o tempo configurado, espera aqui mesmo.
+        pedido = datetime.fromtimestamp(int(os.environ.get("PEDIDO_EM") or time.time()), UTC)
+        if inicio - pedido < ESPERA - timedelta(minutes=2):
+            diz('O ambiente "espera" está sem o tempo de 30 min; esperando por aqui.')
+            esperar_ate(pedido + ESPERA)
+
+    if os.environ.get("FORCAR") == "true":
+        if not atualizar_site(agora()):
+            sys.exit("O site não atualizou.")
+        diz("Site atualizado a pedido.")
+
+    posts = load_posts()
+    corte = ultimo_build_ok()
+    falhou = False
+    while True:
+        acao, alvo = decidir(posts, corte, agora())
+        if acao == "publicar":
+            falhou = bool(publicar(alvo)) or falhou
+            corte = alvo[-1][1]
+        elif acao == "nada":
+            diz("Nenhuma matéria agendada.")
+            break
+        elif acao == "esperar" or agora() - inicio > RODADA_MAX:
+            diz(f"Próxima: **{alvo[0]}**, {fmt(alvo[1])}. Volto a olhar daqui a pouco.")
+            chamar_rodada(esperar=acao == "esperar", continuacao=True)
+            break
+        else:
+            diz(f"De prontidão pra **{alvo[0]}**, {fmt(alvo[1])}.")
+            esperar_ate(alvo[1] + timedelta(seconds=1))
+    if falhou:
+        sys.exit(1)   # a rodada fica vermelha e o horário automático tenta de novo depois
+
+
+def main():
+    if os.environ.get("EVENTO") == "workflow_dispatch":
+        cuidar_da_agenda()
+        return
+    acao, _ = decidir(load_posts(), ultimo_build_ok(), agora())
+    if acao == "nada":
+        diz("Nenhuma matéria agendada.")
+    else:
+        # Mudança na matéria derruba a rodada que está esperando; o horário automático só entra na fila.
+        chamar_rodada(continuacao=os.environ.get("EVENTO") == "schedule")
+        diz("Agenda relida: rodada nova chamada.")
 
 
 if __name__ == "__main__":

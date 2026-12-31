@@ -28,6 +28,15 @@ Site estático em Jekyll, hospedado no GitHub Pages, domínio próprio: **decima
 
 O GitHub desliga sozinho os robôs agendados de repositório público depois de 60 dias sem nenhuma mudança. Se isso acontecer: aba **Actions** → abre o robô → **Enable workflow**.
 
+### Matéria agendada
+
+- **Pelo painel**: "Publicar no site?" ligado e a **Data** no futuro (horário de Brasília, qualquer minuto). Salvou, está agendada. Entra no ar cerca de 1 minuto depois da hora.
+- **Mudar a hora, desligar ou apagar**: é só salvar no painel. O robô relê a agenda e vale o que estiver salvo.
+- **Por outra ferramenta, direto no repositório**: criar em `_posts/`, na `main`, um arquivo `AAAA-MM-DD-nome-da-materia.md` (sem acento no nome) com `published: true` e `date: 2027-01-05T15:54:00-03:00`. Escreva sempre o `-03:00`, que é o fuso de Brasília.
+- **Como funciona**: `.github/workflows/publicar_agendadas.yml`. Longe da hora, a rodada espera no ambiente `espera` (Settings > Environments > `espera` > **Wait timer: 30**), que não gasta máquina do GitHub. Perto da hora, o robô fica de prontidão. Sem o Wait timer funciona igual, mas ocupa uma máquina o tempo todo.
+- Se uma matéria não entrar, o robô tenta 3 vezes e abre um aviso em **Issues**.
+- O repositório é público: quem procurar aqui consegue ler a matéria agendada antes da hora.
+
 ## Onde mexer no dia a dia
 
 **Pelo painel `/admin` (sem tocar em código):**
