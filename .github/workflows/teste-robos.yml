@@ -4,26 +4,28 @@ on:
     branches: [teste-agendamento]
 permissions:
   contents: read
+  actions: read
 jobs:
-  montar:
+  datas:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Montar antes da hora
-        uses: actions/jekyll-build-pages@v1
-        with: { destination: ./_antes }
       - run: |
-          date -u; echo "ANTES:"; ls _antes/noticias | grep ensaio || echo nenhuma; grep -h '^date' _posts/*ensaio*
-          A=$(date -d "$(grep -h '^date' _posts/*ensaio-a.md | cut -c7-)" +%s); sleep $((A-$(date +%s)+1)); date -u
-      - name: Montar na hora da A
-        uses: actions/jekyll-build-pages@v1
-        with: { destination: ./_a }
-      - run: |
-          echo "NA HORA DA A:"; ls _a/noticias | grep ensaio || echo nenhuma
-          B=$(TZ=America/Sao_Paulo date -d "$(grep -h '^date' _posts/*ensaio-b.md | cut -c7-)" +%s); sleep $((B-$(date +%s)+1)); date -u
-      - name: Montar na hora da B
-        uses: actions/jekyll-build-pages@v1
-        with: { destination: ./_b }
-      - run: |
-          echo "NA HORA DA B:"; ls _b/noticias | grep ensaio || echo nenhuma
+          gh api repos/${{ github.repository }}/environments --jq '.environments[]|{name,protection_rules}' || true
+          mkdir -p s/_posts; cp _config.yml s/; echo 'future: true' >> s/_config.yml
+          i=0; while read -r d; do i=$((i+1)); printf -- '---\ntitle: "[%s]"\ndate: %s\n---\nx\n' "$d" "$d" > s/_posts/2027-01-05-v$i.md; done <<'L'
+          2027-01-05T15:54:00-03:00
+          2027-01-05 15:54:00 -0300
+          2027-01-05 15:54:00
+          2027-01-05T15:54:00
+          2027-01-05 15:54
+          2027-01-05T15:54
+          "2027-01-05 15:54:00"
+          2027-01-05
+          L
+          printf -- '---\nlayout: null\n---\n{%% for p in site.posts %%}DATA {{ p.title }} = {{ p.date }}\n{%% endfor %%}' > s/d.txt
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/jekyll-build-pages@v1
+        with: { source: ./s, destination: ./o }
+      - run: grep DATA o/d.txt
